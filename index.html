@@ -1,0 +1,2693 @@
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#4f46e5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="보카마스터" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='100%25' stop-color='%237c3aed'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Cpath d='M138 148h66l52 146 52-146h66l-88 228h-60z' fill='%23ffffff'/%3E%3Cpath d='M388 92l10 26 26 10-26 10-10 26-10-26-26-10 26-10z' fill='%23fde047'/%3E%3C/svg%3E" />
+  <title>보카마스터 - 워드마스터 고등 Basic (2023)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      padding-bottom: calc(5.5rem + env(safe-area-inset-bottom));
+      -webkit-tap-highlight-color: transparent;
+    }
+    button, a, label, select, input { touch-action: manipulation; }
+    .safe-top { padding-top: env(safe-area-inset-top); }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+    .masked {
+      color: transparent !important;
+      background-color: #e2e8f0;
+      border-radius: 6px;
+      user-select: none;
+    }
+    .sheet-page {
+      background: #fff;
+      width: 100%;
+      max-width: 794px;
+      margin: 0 auto 1.25rem;
+      padding: 20px 24px;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+    .sheet-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .sheet-table th, .sheet-table td {
+      border: 1px solid #cbd5e1;
+      padding: 5px 7px;
+      vertical-align: middle;
+      line-height: 1.3;
+    }
+    .sheet-table th { background: #f1f5f9; font-weight: 700; text-align: center; }
+    .sheet-no { width: 26px; text-align: center; color: #64748b; font-weight: 600; }
+    .sheet-q { width: 42%; font-weight: 700; color: #0f172a; }
+    .sheet-a { width: 58%; color: #334155; }
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #fff !important; padding: 0 !important; margin: 0 !important; }
+      .no-print { display: none !important; }
+      .print-only-wrap { display: block !important; padding: 0 !important; margin: 0 !important; max-width: none !important; }
+      .sheet-page {
+        border: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet-page:last-child { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- 상단 고정 헤더 -->
+  <header class="no-print safe-top sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-black text-lg flex items-center justify-center shadow-sm shrink-0">V</div>
+        <div class="min-w-0">
+          <h1 class="text-base font-extrabold text-slate-900 leading-tight truncate">보카마스터</h1>
+          <p id="header-sub" class="text-[11px] font-medium text-slate-500 truncate">워드마스터 고등 Basic (2023) · 1,200단어</p>
+        </div>
+      </div>
+      <button id="btn-open-add" type="button" class="shrink-0 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-bold shadow-sm transition">
+        + 단어 추가
+      </button>
+    </div>
+
+    <!-- DAY 선택 바 -->
+    <div class="max-w-3xl mx-auto px-4 py-2 border-t border-slate-100 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <button id="btn-prev-day" type="button" aria-label="이전 DAY" class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">◀</button>
+        <button id="btn-day-label" type="button" class="px-3 h-8 rounded-lg border border-indigo-200 bg-indigo-50/70 text-indigo-700 text-xs font-extrabold flex items-center gap-1.5 truncate">
+          <span id="day-label-text" class="truncate">DAY 1</span>
+          <span id="day-label-count" class="px-1.5 py-0.5 rounded-md bg-white text-indigo-600 text-[10px] font-black">40</span>
+          <span class="text-[10px]">▼</span>
+        </button>
+        <button id="btn-next-day" type="button" aria-label="다음 DAY" class="w-8 h-8 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 font-bold text-xs flex items-center justify-center shrink-0">▶</button>
+      </div>
+      <button id="btn-open-range" type="button" class="shrink-0 px-3 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
+        범위·다중 선택
+      </button>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+
+    <!-- [탭 1] 단어장 -->
+    <section id="tab-list" class="no-print space-y-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-slate-200/70 p-1">
+          <button id="filter-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm">전체 <span id="cnt-all">40</span></button>
+          <button id="filter-star" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">★ 별표만 <span id="cnt-star">0</span></button>
+        </div>
+        <div class="flex-1 min-w-[140px]">
+          <input id="search-input" type="text" placeholder="단어·뜻 검색..." class="w-full h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btn-shuffle-list" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold">🔀 순서 섞기</button>
+        <button id="btn-hide-ko" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold">뜻 가리기</button>
+        <button id="btn-hide-en" type="button" class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs font-bold">영어 가리기</button>
+      </div>
+
+      <div id="word-list-container" class="space-y-2"></div>
+    </section>
+
+    <!-- [탭 2] 빠른 회독 -->
+    <section id="tab-study" class="no-print hidden space-y-4">
+      <div class="flex items-center justify-between gap-2 bg-white p-3 rounded-2xl border border-slate-200">
+        <div class="flex items-center gap-1.5">
+          <button id="study-scope-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">선택 전체</button>
+          <button id="study-scope-star" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">★ 별표만</button>
+        </div>
+        <button id="btn-study-shuffle" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔀 섞기</button>
+      </div>
+
+      <div id="study-active-view" class="space-y-4">
+        <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
+          <span id="study-progress-text">1 / 40</span>
+          <span id="study-wrong-badge" class="text-rose-600">모름 0</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+          <div id="study-progress-bar" class="h-full bg-indigo-600 transition-all duration-200" style="width: 0%"></div>
+        </div>
+
+        <div id="study-card" class="bg-white rounded-3xl border border-slate-200 shadow-sm min-h-[260px] p-6 flex flex-col items-center justify-center text-center cursor-pointer select-none active:scale-[0.99] transition">
+          <span id="study-card-day" class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-600 text-[11px] font-bold mb-4">DAY 1</span>
+          <div id="study-card-en" class="text-3xl sm:text-4xl font-black text-slate-900 break-words mb-5">word</div>
+          <div id="study-card-ko" class="hidden text-lg font-bold text-indigo-700 leading-relaxed break-keep">뜻</div>
+          <p id="study-card-hint" class="text-xs font-medium text-slate-400 mt-2">카드를 탭하면 뜻이 보입니다</p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <button id="btn-study-no" type="button" class="py-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 font-extrabold text-sm active:scale-95 transition">
+            ✕ 몰라요 <span class="block text-[10px] font-semibold text-rose-500 mt-0.5">별표 자동 추가</span>
+          </button>
+          <button id="btn-study-yes" type="button" class="py-4 rounded-2xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 font-extrabold text-sm active:scale-95 transition">
+            ○ 알아요 <span class="block text-[10px] font-semibold text-emerald-500 mt-0.5">다음 단어로</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="study-done-view" class="hidden bg-white rounded-3xl border border-slate-200 p-6 text-center space-y-4">
+        <div class="text-4xl">🎉</div>
+        <h2 class="text-xl font-black text-slate-900">회독 완료!</h2>
+        <p id="study-done-summary" class="text-sm text-slate-600 font-medium"></p>
+        <div class="flex flex-col sm:flex-row gap-2 justify-center pt-2">
+          <button id="btn-study-retry-wrong" type="button" class="hidden px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-extrabold">틀린 단어만 바로 재도전</button>
+          <button id="btn-study-restart" type="button" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-extrabold">처음부터 다시 회독</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- [탭 3] 시험 모드 -->
+    <section id="tab-exam" class="no-print hidden space-y-4">
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-200/70 p-1 rounded-2xl">
+        <button id="exam-sub-setup" type="button" class="py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-700 shadow-sm">📝 새 시험 설정</button>
+        <button id="exam-sub-history" type="button" class="py-2 rounded-xl text-xs font-extrabold text-slate-600">📊 시험 기록</button>
+      </div>
+
+      <!-- 새 시험 설정 -->
+      <div id="exam-setup-view" class="space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-slate-800">1. 출제 범위 선택 (다중 선택)</h3>
+            <span id="exam-pool-badge" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-extrabold">40단어 선택됨</span>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button id="exam-sync-top" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-[11px] font-bold">상단 선택 불러오기</button>
+            <button id="exam-sel-all" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">전체(1~30)</button>
+            <button id="exam-sel-clear" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">해제</button>
+            <button id="exam-sel-custom" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold">내 단어장</button>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-xs">
+            <span class="text-slate-500 font-bold">범위:</span>
+            <select id="exam-range-start" class="px-2 py-1 rounded-lg border border-slate-200 bg-white font-bold text-xs"></select>
+            <span class="text-slate-400">~</span>
+            <select id="exam-range-end" class="px-2 py-1 rounded-lg border border-slate-200 bg-white font-bold text-xs"></select>
+            <button id="exam-range-apply" type="button" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white text-xs font-bold">적용</button>
+          </div>
+
+          <div id="exam-day-grid" class="grid grid-cols-6 gap-1.5"></div>
+
+          <label class="flex items-center gap-2 pt-1 cursor-pointer">
+            <input id="exam-star-only" type="checkbox" class="w-4 h-4 rounded accent-indigo-600" />
+            <span class="text-xs font-bold text-slate-700">★ 별표 단어만 출제</span>
+          </label>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <h3 class="text-xs font-extrabold text-slate-800">2. 시험 유형</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <button data-etype="mcq" type="button" class="exam-type-btn py-2.5 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-extrabold">객관식<span class="block text-[10px] font-medium opacity-80">4지선다</span></button>
+            <button data-etype="ko" type="button" class="exam-type-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold">주관식<span class="block text-[10px] font-medium opacity-80">뜻 쓰기</span></button>
+            <button data-etype="spell" type="button" class="exam-type-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold">스펠링<span class="block text-[10px] font-medium opacity-80">영어 쓰기</span></button>
+          </div>
+
+          <h3 class="text-xs font-extrabold text-slate-800 pt-1">3. 문항 수</h3>
+          <div class="grid grid-cols-4 gap-2">
+            <button data-ecount="10" type="button" class="exam-cnt-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold">10문제</button>
+            <button data-ecount="20" type="button" class="exam-cnt-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold">20문제</button>
+            <button data-ecount="40" type="button" class="exam-cnt-btn py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-extrabold">40문제</button>
+            <button data-ecount="0" type="button" class="exam-cnt-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold">전체</button>
+          </div>
+        </div>
+
+        <button id="btn-start-exam" type="button" class="w-full py-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-black text-base shadow-md transition">
+          시험 시작하기
+        </button>
+      </div>
+
+      <!-- 시험 진행 중 -->
+      <div id="exam-run-view" class="hidden space-y-4">
+        <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-slate-200 text-xs font-extrabold">
+          <span id="exam-q-idx" class="text-indigo-700">1 / 40</span>
+          <div class="flex items-center gap-3">
+            <span class="text-emerald-600">○ <span id="exam-live-ok">0</span></span>
+            <span class="text-rose-600">✕ <span id="exam-live-no">0</span></span>
+            <span id="exam-timer" class="text-slate-500 font-mono">00:00</span>
+          </div>
+          <button id="btn-quit-exam" type="button" class="text-slate-400 hover:text-rose-600">중단</button>
+        </div>
+
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 text-center space-y-4 shadow-sm">
+          <span id="exam-q-badge" class="inline-block px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-bold">DAY 1</span>
+          <div id="exam-q-prompt" class="text-2xl sm:text-3xl font-black text-slate-900 break-keep"></div>
+
+          <!-- 객관식 영역 -->
+          <div id="exam-mcq-area" class="hidden space-y-2.5 pt-2 text-left"></div>
+
+          <!-- 주관식(뜻 쓰기) 영역 -->
+          <div id="exam-ko-area" class="hidden space-y-3 pt-2">
+            <input id="exam-ko-input" type="text" placeholder="한글 뜻을 입력하세요 (빈칸도 가능)" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="btn-ko-check" type="button" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-sm font-extrabold">정답 확인</button>
+            <div id="exam-ko-judge" class="hidden space-y-3 pt-1">
+              <div class="p-3.5 rounded-xl bg-indigo-50 border border-indigo-100">
+                <p class="text-[11px] font-bold text-indigo-500 mb-1">정답</p>
+                <p id="exam-ko-answer" class="text-base font-extrabold text-indigo-900"></p>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5">
+                <button id="btn-ko-wrong" type="button" class="py-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 font-extrabold text-sm">✕ 틀렸어요</button>
+                <button id="btn-ko-right" type="button" class="py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-extrabold text-sm">○ 맞았어요</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 스펠링 영역 -->
+          <div id="exam-spell-area" class="hidden space-y-3 pt-2">
+            <div class="flex items-center justify-between">
+              <span id="exam-spell-hint-text" class="text-xs font-bold text-indigo-600"></span>
+              <button id="btn-spell-hint" type="button" class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">💡 첫 글자 힌트</button>
+            </div>
+            <input id="exam-spell-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어 스펠링을 입력하세요" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-base font-bold text-center focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="btn-spell-submit" type="button" class="w-full py-3 rounded-xl bg-indigo-600 text-white text-sm font-extrabold">제출</button>
+            <div id="exam-spell-feedback" class="hidden p-3 rounded-xl text-sm font-extrabold"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 시험 결과 리포트 -->
+      <div id="exam-result-view" class="hidden space-y-4">
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 text-center space-y-3 shadow-sm">
+          <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">시험 결과 리포트</span>
+          <div id="res-score" class="text-5xl font-black text-slate-900">100점</div>
+          <p id="res-meta" class="text-sm font-medium text-slate-500">40 / 40 정답 · 소요 시간 00:00</p>
+          <div class="flex flex-wrap gap-2 justify-center pt-2">
+            <button id="btn-res-star-wrong" type="button" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">★ 오답 일괄 별표 추가</button>
+            <button id="btn-res-retry-wrong" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">오답만 재시험</button>
+            <button id="btn-res-new" type="button" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold">새 시험 설정</button>
+          </div>
+        </div>
+
+        <div id="res-wrong-wrap" class="hidden bg-white rounded-2xl border border-slate-200 p-4 space-y-2">
+          <h3 class="text-xs font-extrabold text-rose-600">틀린 단어 목록</h3>
+          <div id="res-wrong-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- 시험 기록 -->
+      <div id="exam-history-view" class="hidden space-y-3">
+        <div class="grid grid-cols-4 gap-2">
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center">
+            <p class="text-[10px] font-bold text-slate-400">총 시험</p>
+            <p id="stat-total-cnt" class="text-base font-black text-slate-900">0회</p>
+          </div>
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center">
+            <p class="text-[10px] font-bold text-slate-400">평균 점수</p>
+            <p id="stat-avg-score" class="text-base font-black text-indigo-600">0점</p>
+          </div>
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center">
+            <p class="text-[10px] font-bold text-slate-400">누적 단어</p>
+            <p id="stat-total-words" class="text-base font-black text-slate-900">0</p>
+          </div>
+          <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center">
+            <p class="text-[10px] font-bold text-slate-400">100점</p>
+            <p id="stat-perfect-cnt" class="text-base font-black text-amber-500">0회</p>
+          </div>
+        </div>
+        <div id="history-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- [탭 4] 시험지 출력 -->
+    <section id="tab-print" class="hidden space-y-4">
+      <div class="no-print bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5">
+            <button id="print-scope-all" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">선택 전체</button>
+            <button id="print-scope-star" type="button" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600">★ 별표만</button>
+          </div>
+          <button id="btn-print-shuffle" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">🔀 순서 섞기</button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-pmode="en" type="button" class="print-mode-btn py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-extrabold">영어만</button>
+          <button data-pmode="ko" type="button" class="print-mode-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold">뜻만</button>
+          <button data-pmode="mix" type="button" class="print-mode-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold">혼합(좌/우)</button>
+        </div>
+
+        <div class="flex items-center justify-between pt-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input id="print-with-ans" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
+            <span class="text-xs font-bold text-slate-700">답지 페이지 포함</span>
+          </label>
+          <button id="btn-do-print" type="button" class="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold shadow-sm">
+            🖨️ 인쇄 / PDF 저장
+          </button>
+        </div>
+      </div>
+
+      <div id="print-preview-area" class="print-only-wrap"></div>
+    </section>
+
+  </main>
+
+  <!-- 하단 고정 4개 탭 네비게이션 -->
+  <nav class="no-print safe-bottom fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur border-t border-slate-200">
+    <div class="max-w-3xl mx-auto grid grid-cols-4 h-16">
+      <button data-tab="list" type="button" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-indigo-600 font-extrabold">
+        <span class="text-lg">📖</span><span class="text-[11px]">단어장</span>
+      </button>
+      <button data-tab="study" type="button" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
+        <span class="text-lg">⚡</span><span class="text-[11px]">빠른 회독</span>
+      </button>
+      <button data-tab="exam" type="button" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
+        <span class="text-lg">📝</span><span class="text-[11px]">시험 모드</span>
+      </button>
+      <button data-tab="print" type="button" class="nav-btn flex flex-col items-center justify-center gap-0.5 text-slate-400 font-bold">
+        <span class="text-lg">🖨️</span><span class="text-[11px]">시험지 출력</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 범위·다중 선택 모달 -->
+  <div id="modal-range" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-slate-900">DAY 범위 · 다중 선택</h2>
+        <button id="btn-close-range" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+
+      <div class="flex flex-wrap gap-1.5">
+        <button id="top-sel-all" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-bold">전체(1~30)</button>
+        <button id="top-sel-clear" type="button" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">해제</button>
+        <button id="top-sel-custom" type="button" class="px-3 py-1.5 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold">내 단어장</button>
+      </div>
+
+      <div class="flex items-center gap-1.5 text-xs">
+        <span class="font-bold text-slate-500">범위:</span>
+        <select id="top-range-start" class="px-2 py-1.5 rounded-lg border border-slate-200 font-bold"></select>
+        <span>~</span>
+        <select id="top-range-end" class="px-2 py-1.5 rounded-lg border border-slate-200 font-bold"></select>
+        <button id="top-range-apply" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 text-white font-bold">범위 적용</button>
+      </div>
+
+      <div id="top-day-grid" class="grid grid-cols-6 gap-1.5"></div>
+
+      <button id="btn-apply-range" type="button" class="w-full py-3 rounded-xl bg-indigo-600 text-white font-extrabold text-sm">선택 완료</button>
+    </div>
+  </div>
+
+  <!-- + 단어 추가 & 백업 & 설치 모달 -->
+  <div id="modal-add" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-black text-slate-900">단어 추가 · 백업 · 앱 설치</h2>
+        <button id="btn-close-add" type="button" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <p class="text-xs font-bold text-slate-600">내 단어장에 일괄 추가 (한 줄에 <code class="bg-slate-100 px-1 rounded">단어 / 뜻</code>)</p>
+        <textarea id="input-bulk-words" rows="5" placeholder="apple / 사과&#10;ubiquitous / 어디에나 있는" class="w-full p-3 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <button id="btn-save-bulk" type="button" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold">내 단어장에 추가하기</button>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 space-y-2">
+        <p class="text-xs font-bold text-slate-600">데이터 백업 / 복원 (별표·내 단어장·시험 기록)</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-export-json" type="button" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">⬇️ 백업 파일 저장</button>
+          <label class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold text-center cursor-pointer">
+            ⬆️ 백업 복원
+            <input id="input-import-json" type="file" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-100 space-y-2">
+        <p class="text-xs font-bold text-slate-600">📱 폰에 앱처럼 설치하기</p>
+        <button id="btn-pwa-install" type="button" class="hidden w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">📲 앱으로 바로 설치하기</button>
+        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 text-[11px] text-slate-600 space-y-1">
+          <p><strong class="text-slate-800">Android (크롬):</strong> 우측 상단 <span class="font-bold text-indigo-600">⋮ → 홈 화면에 추가</span></p>
+          <p><strong class="text-slate-800">iOS (사파리):</strong> 하단 <span class="font-bold text-indigo-600">공유(□↑) → 홈 화면에 추가</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 기록 삭제 확인 모달 -->
+  <div id="modal-confirm" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-2xl p-5 space-y-4 text-center">
+      <p id="confirm-msg" class="text-sm font-bold text-slate-800">이 시험 기록을 삭제할까요?</p>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btn-confirm-no" type="button" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">취소</button>
+        <button id="btn-confirm-yes" type="button" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">삭제</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 메시지 -->
+  <div id="toast" class="no-print hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-slate-900/90 text-white text-xs font-bold shadow-lg whitespace-nowrap"></div>
+
+  <!-- 워드마스터 고등 Basic (2023) DAY 1~30 전체 1,200단어 순수 텍스트 데이터 -->
+  <script id="vocab-data" type="text/plain">
+#1
+express|표현하다, 나타내다, 속달로 보내다, 급행의, 신속한, 급행, 속달
+similar|비슷한, 유사한
+disappear|사라지다, 없어지다
+share|나누다, 공유하다, 몫
+increase|증가하다, 증가시키다, 증가, 인상
+produce|생산하다, 만들어 내다, 초래하다, 농산물
+success|성공, 성공작
+recover|회복하다, 복구되다
+seek|찾다, 추구하다, 청하다
+refuse|거절하다, 거부하다
+certain|확실한, 확신하는, 어떤
+run into|~와 우연히 만나다, ~와 충돌하다
+supply|공급하다, 제공하다, 공급
+situation|상황, 위치
+include|포함하다
+consider|고려[숙고]하다, ~으로 여기다
+common|흔한, 보통의, 공통의
+failure|실패, 실패작, 고장
+fade|희미해지다, 사라지다
+indifferent|무관심한
+improve|개선하다, 향상하다
+practical|실용적인, 실제적인
+carry out|~을 실행[수행]하다, ~을 완료하다
+moment|순간, 중요성
+aim|목표, 목적, 목표로 하다, 겨냥하다
+superior|뛰어난, 우월한, 상급의, 윗사람, 상급자
+advanced|진보한, 상급의
+quantity|양, 수량
+experience|경험하다, 경험
+provide|공급하다, 제공하다, 대비하다
+slight|약간의, 하찮은
+decrease|감소하다, 감소시키다, 감소, 축소
+belief|믿음, 신념, 신앙
+depend on|~에 의존[의지]하다, ~에 달려 있다
+grief|(깊은) 슬픔, 비탄
+emotion|감정, 정서
+accept|받아들이다, 수락하다
+inferior|열등한, 하위의, 손아랫사람, 하급자
+emerge|나타나다, 모습을 드러내다, (생각·사실 등이) 드러나다
+reject|거절하다, 거부하다
+#2
+deserve|~을 받을 만하다, ~할 가치가 있다
+historical|역사적인, 역사(상)의
+period|기간, 시기, 시대
+reveal|드러내다, 폭로하다
+process|과정, 처리, 처리하다, 가공하다
+charity|자선 단체[기금], 자비심
+devote|바치다, 전념하다
+reliable|믿을 수 있는, 의지가 되는
+found|설립하다, 기초를 세우다
+mislead|잘못 인도하다, 오해하게 하다
+connect|연결하다, 관련시키다
+accomplish|이루다, 성취하다
+separate|분리하다, 별개의, 각각의
+continue|계속하다, 연장하다
+illegal|불법적인, 위법인
+perceive|인지[감지]하다, ~으로 여기다
+dedicate|바치다, 헌신하다
+vital|아주 중요한, 필수적인, 생명 유지에 필요한
+local|지역의, 현지의, 현지인
+conceal|숨기다, 비밀로 하다
+establish|설립하다, 확립하다, 수립하다
+expose|노출시키다, 폭로하다
+chase|쫓다, 추적하다, 추적
+expert|전문가, 숙련된, 전문적인
+exhausted|지친, 고갈된
+lead to|~으로 이어지다, ~을 야기[초래]하다
+overcome|극복하다, 이기다, 압도하다
+rapid|빠른, 신속한
+random|무작위의, 임의의
+decade|10년, 10년간
+deal with|~을 처리하다, ~을 다루다
+achieve|이루다, 성취하다
+organ|장기, 기관
+crime|범죄, 범행, 죄악
+get along with|~와 잘 지내다
+combine|결합시키다, 겸비하다
+unite|결합[연합]하다, 결속시키다
+recognize|인식[인지]하다, 인정하다
+amount|총계, 양, 총계가 ~이 되다
+complete|완료하다, 완전한
+#3
+damage|손상, 피해, 손상을 입히다
+contain|포함하다, 억누르다
+income|수입, 소득
+discourage|낙담시키다, 방해하다
+material|재료, 자료, 물질, 물질의, 육체적인
+benefit|이익, 혜택, 자선 행사, 이롭다, 이익을 얻다
+pursue|추구하다, 추적하다
+ignore|무시하다, 모르는 체하다
+official|공식적인, 공무의, 정식의
+investigate|조사하다, 연구하다
+performance|공연, 성과, 수행
+amaze|(대단히) 놀라게 하다
+due|만기가 된, ~을 하기로 되어 있는
+medical|의학의, 의료의
+opportunity|기회, 가망
+encourage|용기를 북돋우다, 격려하다, 장려하다
+according to|~에 따라서, ~에 따르면
+profit|이익, 수익, 이윤, 이익을 얻다
+examine|조사하다, 검진하다, 시험하다
+alter|바꾸다, 변경하다
+resolution|해결, 결심, 결의
+participate in|~에 참여하다, ~에 참가하다
+probable|있을 법한, 예상되는
+contact|접촉하다, 연락하다, 접촉, 연락
+research|연구[조사]하다, 연구, 조사
+various|다양한, 여러 가지의
+detail|세부 사항, 상세
+involve|포함[수반]하다, 관련시키다
+trait|특성, 특색
+search|찾다, 검색하다, 수색, 검색
+diverse|다양한, 다른
+concentrate|집중하다, 전력을 기울이다
+direct|감독하다, (길을) 안내하다, 직접적인, 직행의
+revise|개정하다, 정정하다
+mark|표시하다, 채점하다, 표시, 흔적
+disturb|방해하다, 어지럽히다
+knowledge|지식, 알고 있음
+negative|부정적인, 음성의
+look into|~을 조사하다, ~을 주의 깊게 살피다
+distance|거리, 간격
+#4
+provide A with B|A에게 B를 제공하다
+effort|노력, 수고, 결과
+occur|발생하다, 일어나다, 생각나다
+military|군대, 군대의
+circumstance|환경, 상황, 형편
+development|발전, 성장, 개발
+permit|허락[허용]하다
+concern|염려, 관심사, 관련되다
+progress|진전, 진보, 진보[발전]하다, 전진하다
+tendency|경향, 추세, 성향
+ancient|고대의, 옛날의
+community|지역 사회, 공동체
+due to|~때문에, ~에 기인하는
+emission|배출, 방출, 배출물
+forecast|예측하다, 예보하다, 예측, 예보
+conservative|보수적인, 보수주의의
+passion|열정, 격정
+predict|예측하다, 예언하다
+support|지지하다, 지원하다, 부양하다, 지지, 후원
+regular|규칙적인, 정기적인, 보통의, 단골손님
+determine|결정하다, 밝혀내다
+be aware of|~을 인식하다, ~을 알다, ~을 깨닫다
+prevent|막다, 예방하다
+perspective|관점, 시각, 원근법
+forbid|금지하다
+participation|참가, 참여
+measure|측정하다, 재다, 측정, 조치
+maintain|유지하다, 지지하다, 부양하다
+function|기능, 행사, 작용하다
+influence|영향(력), 영향을 주다
+environment|(자연·주변의) 환경
+necessity|필요(성), 필수품
+significant|중요한, 의미 있는, 상당한
+respect|존경[존중]하다, 존경, 측면
+entire|전체의, 완전한
+emphasize|강조[역설]하다, 두드러지게 하다
+preference|선호(도), 선호하는 것
+immediate|즉각적인, 직접의
+active|활동적인, 적극적인, 활발한
+impact|영향, 충격, 영향[충격]을 주다
+#5
+purchase|구입하다, 구입, 구입품
+represent|대표하다, 나타내다, 대변하다
+confuse|혼동하다, 혼란시키다
+recommend|권(장)하다, 추천하다
+describe|묘사하다, 설명하다
+alarm|경보, 불안, 불안하게 하다, 경보를 발하다
+claim|주장하다, 요구하다, 주장, 요구, 청구
+disappoint|실망시키다, 낙담시키다
+general|일반적인, 보통의, 종합적인, 장군
+disorder|무질서, 혼란, 장애
+exist|존재하다, (근근이) 살아가다
+organize|조직하다, 준비하다, 정리하다
+exhibit|전시하다, 보이다, 전시품
+purpose|목적, 의도, 결심
+fee|수수료, 요금
+suppose|가정하다, 추정하다
+observe|관찰하다, 목격하다, 준수하다
+accident|사고, 재난, 우연
+communicate|의사소통을 하다, (정보를) 전달하다
+universal|보편적인, 전 세계의, 우주의
+take on|~을 떠맡다, ~을 고용하다, (특정한 특질을) 띠다
+demand|요구하다, 요구, 수요
+attract|(주의·관심 등을) 끌다, 끌어들이다, 매혹하다
+refer to|~을 가리키다, ~을 언급하다, ~을 참고하다
+handle|다루다, 처리하다, 손잡이
+specific|구체적인, 특정한, 특유의
+pay attention to|~에 유의하다, ~에 주목하다
+motivate|동기를 부여하다, 자극하다
+compare|비교하다, 비유하다
+apologize|사과하다
+adjust|조정하다, 조절하다
+display|전시하다, 드러내다, 전시
+approach|접근하다, 접근
+gather|모이다, 모으다
+reward|보상, 사례금, 보상하다
+aspect|측면, 양상, 관점
+manage|관리하다, 다루다, 용케 해내다
+crucial|결정적인, 중대한
+treatment|치료(법), 대우, 처리
+arrange|정리[배열]하다, 준비하다
+#6
+except|~을 제외하고, 제외하다
+poison|독, 독약, 독을 넣다, 해치다
+conclude|결론을 내리다, 끝내다
+trial|시도, 재판
+norm|표준, 기준, 규범
+category|범주, 부문
+discuss|토론하다, 논의하다
+advertise|광고하다, 알리다
+infant|유아, 젖먹이, 아기
+welfare|복지, 행복
+efficient|효율적인, 유능한
+eliminate|없애다, 제거[배제]하다
+complain|불평[항의]하다, 호소하다
+supplement|보충하다, 보충(물), 추가(물)
+ideal|이상적인, 상상의, 이상, 공상
+debate|토론[논의]하다, 숙고하다, 토론, 논쟁
+consume|소비[소모]하다, 섭취하다
+primary|주요한, 최초의, 초등의, 근본적인
+awareness|의식, 인식
+concept|개념, 생각
+respond|반응하다, 응답하다
+replace|대체[대신]하다, 교체하다
+struggle|분투하다, 애쓰다, 싸움, 노력
+realistic|현실적인, 사실주의의
+credit|신용, 입금, 학점, 신용하다, (공로를) ~에게 돌리다
+locate|두다, ~의 위치를 알아내다
+run out of|~을 다 써 버리다, ~을 바닥내다
+alive|살아 있는
+valuable|소중한, 값비싼
+opinion|의견, 견해
+proper|적절한, 올바른
+standard|표준, 기준, 수준, (도덕) 규범, 일반적인, 표준의
+chemical|화학의, 화학 작용의, 화학 약품[물질]
+invention|발명, 발명품, 날조
+essential|필수의, 중요한, 본질적인
+unique|유일한, 독특한
+indicate|나타내다, 가리키다, 암시하다
+can afford to do|~할 여유가 있다
+judgment|판단, 판결, 의견
+appropriate|적절한, 적합한
+#7
+gender|성(性), 성별
+donate|기부[기증]하다
+occasion|때, 경우, 행사
+incredible|믿을 수 없는, 놀라운, 대단한
+detect|발견하다, 탐지하다, 감지하다
+define|정의하다, 규정하다
+average|평균, 표준, 평균의
+alternative|대안, 양자택일, 대체의, 양자택일의
+tiny|아주 작은[적은]
+element|요소, 성분, 원소, 원리
+publish|출판[발행]하다, 발표하다
+appoint|임명[지명]하다, (시간·장소 등을) 정하다
+previous|이전의, 먼저의
+get used to|~에 익숙해지다
+factor|요인, 요소
+deadly|치명적인, 극도의, 죽은 듯이, 극도로
+worth|~의[할] 가치가 있는, 가치
+rare|드문, 희박한
+blend|섞다[섞이다], 어울리다, 혼합(물)
+ordinary|평범한, 보통의
+invest|투자하다, (시간·노력 등을) 쏟다
+interest|관심, 흥미, 이자, ~의 관심을 끌다
+barrier|장벽, 장애물, 한계
+employ|고용하다, 이용하다
+obstacle|장애(물)
+finance|재정, 재무, 자금, 자금을 대다
+brilliant|훌륭한, 뛰어난, 눈부신
+education|교육, 훈련
+figure out|~을 알아내다, ~을 이해하다
+application|지원, 신청(서), 적용
+protest|항의하다, 주장하다, 항의, 시위
+firm|단단한, 확고한, 회사, 단단하게 하다
+independence|독립, 자립
+vast|거대한, 방대한
+abandon|버리다, 포기하다
+appearance|겉모습, 외모, 출현
+hire|고용하다
+enormous|거대한, 막대한
+organic|유기의, 생물의, 장기[기관]의, 유기농의
+reasonable|합리적인, 분별 있는, (가격이) 적정한
+#8
+grab|붙잡다, 움켜잡다, 움켜잡음
+avoid|피하다, 막다
+satisfaction|만족(감)
+insight|통찰력, 이해
+accurate|정확한, 정밀한
+demonstrate|시범을 보이다, 증명하다, 시위하다
+economic|경제의, 경제학의
+rather than|~보다는, ~ 대신에, ~하지 말고
+dozens of|수십의, 많은
+sentence|문장, 판결, 선고, 판결을 내리다, 형을 선고하다
+trend|경향, 추세, 유행
+vehicle|차량, 탈것, 운송 수단
+innovate|혁신하다, 쇄신하다
+compete|경쟁하다, 겨루다
+document|문서, 서류, 기록하다
+enable|(~을) 할 수 있게 하다, 가능하게 하다
+opposite|정반대의, 맞은편의, 정반대의 것
+majority|(대)다수, 대부분
+transfer|옮기다, 갈아타다, 이동, 이전, 환승
+submit|제출하다, 굴복하다
+infection|감염, 전염
+private|사적인, 사유의, 비밀의
+assign|할당하다, 임명하다, 지정하다
+operation|수술, 운영, 작업
+escape|달아나다, 탈출하다, 탈출, 도망
+estimate|추정하다, 평가하다, 추정, 견적
+journal|신문, 간행물, 일기
+household|가족, 가정, 가족[가정]의
+comfort|편안함, 위로, 편하게 하다, 위로하다
+insurance|보험
+motion|운동, 움직임, 동작, 몸짓으로 신호하다
+ease|편안함, 용이함, 편하게 하다, 덜어 주다
+blame|비난하다, ~의 책임[탓]으로 돌리다, 비난, 책임
+theory|이론, 학설
+preserve|보존하다, 지키다, 저장하다
+refreshing|상쾌하게 하는, 신선한
+precise|정확한, 정밀한, 꼼꼼한
+celebrate|기념하다, 축하하다, 찬양하다
+disaster|재난, 재앙
+belong|속하다, 제자리에 있다
+#9
+crisis|위기
+settle|해결하다, 정착하다, 안정시키다
+genetic|유전적인, 유전학의
+manufacture|제조하다, 생산하다, 제조, 제품
+behavior|행동, 태도
+delay|미루다, 연기하다, 지체하게 하다, 지연, 연기
+edit|편집하다, 교정하다, 사설, 논설
+sustainable|지속 가능한, 견딜 수 있는
+thrust|밀다, 찌르다, 끼어들다, 밀기, 추진력
+civilization|문명
+rotate|회전하다, 교대로 하다, 자전하다
+deny|부인하다, 거부하다
+acknowledge|인정하다
+register|등록하다, 기록하다, 등록
+declare|선언하다, 발표하다, (과세품을) 신고하다
+punish|(처)벌하다, 응징하다
+recall|기억해 내다, 상기시키다, 회수하다, 회상, 회수
+construct|건설하다, 구성하다
+genius|천재성, 천재
+guilty|유죄의, 죄책감을 느끼는
+glow|빛나다, 타다, 상기되다, 불빛, 홍조
+mature|성숙한, 숙성한, 자라다, 성숙하다, 완성되다
+reputation|평판, 명성
+guarantee|보증하다, 보증, 담보
+analyze|분석하다
+alert|기민한, 경계하는, 경계경보, 경계(태세), 알리다, 경보를 발하다
+innocent|무죄인, 악의 없는, 순수한
+corporate|기업[회사]의, 법인의
+adequate|적당한, 충분한, 적임인
+severe|심각한, 엄격한
+equip|장비를 갖추다, 채비를 하다
+load|짐, 부담, (짐을) 싣다, 장전하다
+commit|(죄·과실 등을) 저지르다, 전념하다, 약속하다
+be based on|~에 바탕을 두다, ~에 근거하다, ~에 기초하다
+aggressive|공격적인, 매우 적극적인, 침략적인
+gradually|점차(적으로), 서서히
+comment|논평, 언급, 의견, 논평하다, 의견을 말하다
+agent|대리인, 중개인, (공공 기관의) 직원
+remind A of B|A에게 B를 상기시키다[생각나게 하다]
+violent|폭력적인, 격렬한, 심한
+#10
+sacrifice|희생, 제물, 희생하다, 제물로 바치다
+retire|퇴직하다, 철수하다
+remarkable|주목할 만한, 놀랄 만한, 훌륭한
+ancestor|조상, 선조
+length|길이, 시간
+electricity|전기
+horizontal|수평(선)의, 가로의
+persist|고집하다, 지속되다
+delicate|섬세한, 연약한, 정교한
+tremble|떨다, 흔들리다, 걱정하다, 떨림
+resist|저항하다, 견디다
+athlete|운동선수
+qualified|자격 있는, 적임의
+temporary|일시적인, 임시의
+contribute to|~에 기여하다, ~의 원인이 되다
+logical|논리적인, 타당한
+regulate|통제하다, 조절하다
+aboard|(배·항공기 등을) 타고, (배·항공기 등의) 안으로
+memorize|암기하다, 기억하다
+inherit|물려받다, 이어받다, 상속받다
+drag|끌다, 끌리다, 끌기, 장애물
+reform|개혁하다, 개선하다, 개혁, 개선
+individual|개인, 개개의, 개인적인
+embrace|받아들이다, 수용하다, 포옹하다
+apparent|분명한, 외관상의
+victim|희생, 희생자
+vertical|수직의, 세로의
+possess|소유하다, 지니다, 사로잡다
+extend|넓히다, 연장하다, 뻗다
+departure|출발, 출항
+permanent|영구적인, 영원한
+rescue|구조하다, 구조, 구출
+devise|고안하다, 발명하다
+initial|처음의, 초기의, 머리글자
+cautious|조심스러운, 신중한
+be related to|~와 관계가 있다, ~와 연관되다
+restrict|제한하다, 한정하다
+broaden|넓어지다, 넓히다
+clarify|명확히[분명히] 하다, 정화하다
+obvious|명백한, 분명한
+#11
+pressure|압력, 압박(감)
+wire|철사, 전선, (전선을) 연결하다
+available|이용할[얻을] 수 있는, 시간이 있는
+ingredient|(요리의) 재료, 성분, 구성 요소
+multiple|다수의, 많은, 복합적인
+negotiate|협상[교섭]하다, 타결하다
+go through|~을 겪다, ~을 거치다, ~을 조사하다
+analogy|비유, 유사, 유추
+biological|생물학의, 생(물)체의
+accuse|고발하다, 비난하다
+restore|회복시키다, 복원하다, 되찾다
+capacity|용량, 수용력, 능력
+consequence|결과, 영향(력), 중요함
+outstanding|뛰어난, 눈에 띄는, 현저한
+election|선거, 당선
+cognitive|인식의, 인지의
+adversity|역경, 불운
+ability|능력, 재능
+reference|언급, 참조, 추천서, 참고 문헌
+cause|원인이 되다, 야기[초래]하다, 원인
+massive|거대한, 대량의
+disclose|밝히다, 폭로하다, 드러내다
+exotic|외국의, 이국적인
+discover|발견하다, 알아내다, 발굴하다
+foster|양육하다, 육성하다, 촉진하다
+scatter|(흩)뿌리다, 흩어지다[흩어지게 하다]
+conflict|갈등, 충돌, 충돌[대립]하다
+have difficulty in ~ing|~하는 데 어려움을 겪다
+carbon|탄소
+trace|추적하다, 추적하여 찾아내다, 자취, 흔적
+population|인구, 주민, 개체군
+wound|상처를 입히다, 감정을 상하게 하다, 상처, 부상
+conversation|대화, 대담
+nurture|양육하다, 육성하다, 양육, 교육
+be regarded as|~으로 간주되다[여겨지다]
+split|나누다[나뉘다], 분열되다, 갈라지다
+friction|마찰, 갈등
+asset|자산, 재산
+intelligent|지적인, 지성을 갖춘
+professional|직업의, 전문적인, 전문가, 프로(선수)
+#12
+approve|승인하다, 찬성하다, 인가하다
+explicit|분명한, 명백한, 솔직한
+contemporary|동시대의, 현대의, 당대의, 동시대인
+identical|동일한, 일치하는
+reinforce|강화하다, 증강하다, 보강하다
+hierarchy|위계, 계급(제), 지배층
+resemble|닮다, 유사하다
+integrate|통합하다, 통합되다
+steady|꾸준한, 한결같은
+mutual|상호 간의, 서로의, 공동[공통]의
+drawback|단점, 결점, 장애
+classify|분류하다, 구분하다
+urgent|긴급한, 시급한
+industrial|산업의, 공업의
+poverty|가난, 빈곤
+wealth|부, 재산, 풍부
+possibility|가능성, 실현성, 장래성
+disadvantage|단점, 약점, 불이익
+relevant|관련된, 적절한, 유의미한
+frequency|빈도, 빈번함, 진동(수), 주파수
+widespread|널리 퍼진, 광범위한
+primitive|원시의, 원시적인
+inhabit|거주하다, 살다
+reproduce|복제하다, 재생하다, 번식하다
+enthusiastic|열정적인, 열렬한, 열심인
+decorate|장식하다, 꾸미다
+consult|상담하다, 상의하다, 참고하다
+dominant|우세한, 지배적인
+adolescence|청소년기
+modern|현대의, 현대인
+implement|이행하다, 실행하다, 도구
+bring about|~을 야기[초래]하다, ~을 유발하다
+fundamental|근본적인, 본질적인, 필수적인
+in terms of|~의 관점에서, ~에 관해서
+attach|붙이다, 첨부하다
+strengthen|강화하다, 견고히 하다
+destructive|파괴적인
+potential|잠재적인, 가능성 있는, 잠재력, 가능성
+confront|맞서다, 직면하게 만들다
+expertise|전문 지식[기술]
+#13
+astonished|깜짝 놀란
+awkward|서투른, 어색한
+ridiculous|터무니없는, 어리석은, 우스운
+resent|화를 내다, 분개하다
+jealous|질투하는
+make sense of|~을 이해하다, ~을 파악하다
+compassion|동정, 연민
+put up with|~을 참다, ~을 참고 견디다
+arrogant|거만한, 오만한
+endure|견디다, 참다
+humiliate|창피를 주다, 굴욕감을 느끼게 하다
+anticipate|기대하다, 예상하다
+despair|절망, 절망하다
+humble|겸손한, 비천한
+faithful|충실한
+generous|관대한, 후한
+fascinated|매료된, 매혹된
+reluctant|(마음이) 내키지 않는, 꺼리는
+responsible|책임감 있는, 책임이 있는
+crawl|기어가다, 서행하다, 기어가기, 서행
+genuine|진짜의, 진실한
+delight|기쁨, 기쁘게 하다
+eager|열망하는, 열심인
+impatient|참을 수 없는, 성급한
+frank|솔직한, 숨김없는
+confident|자신감 있는, 확신하는
+impulse|충동
+empathy|감정 이입, 공감
+hesitate|주저하다, 망설이다
+miserable|비참한, 불쌍한
+glance|힐긋[얼핏] 보다, 힐긋 봄
+irritate|짜증나게[화나게] 하다, 거슬리다
+sincere|진실된, 진심의
+arouse|불러일으키다, 유발하다, 깨우다
+depression|우울(증), 불황
+ashamed|부끄러워하는
+applause|박수갈채
+offend|감정을 상하게 하다, 위반하다
+tolerate|참다, 견디다, 용인하다
+frustrated|좌절감을 느끼는
+#14
+collaborate|협력하다
+secure|안전한, 안정된, 안전하게 하다
+deprive|박탈하다, 빼앗다
+withdraw|인출하다, 철회하다
+certificate|증명서, 자격증
+make the most of|~을 최대한 활용하다
+incentive|동기, 유인, 장려(책)
+attendant|종업원, 수행원
+remote|먼, 외진, 원격의
+occupation|직업, 점유
+strain|긴장, 부담, 긴장시키다, 혹사하다
+chore|허드렛일, 집안일
+resident|거주자, 레지던트(수련의), 거주하는
+miracle|기적
+destination|목적지, 도착지, 목표
+accompany|동행하다, 수반하다
+urban|도시의
+bond|유대, 결속, 채권
+negotiation|협상
+complicated|복잡한
+procedure|절차, 수순
+keep up with|~에 뒤처지지 않다, ~을 따라가다
+exceed|넘어서다, 초과하다
+familiar|익숙한, 친숙한, 잘 아는
+exchange|교환, 환전, 교환하다, 환전하다
+deposit|예금하다, 맡기다, 예금, 보증금
+shelter|피난처, 주거지, 보호소, 보호하다, 피하다
+companion|동반자, 동행, 친구
+chief|(단체의) 장(長), 우두머리, 주요한, 최고의
+colleague|(직장) 동료
+strategy|전략
+routine|일과, 늘 하던 방식, 일상적인
+adventure|모험
+rural|시골의
+shift|바꾸다, 이동하다, 변화, 이동, 교대
+supervise|감독하다, 관리하다, 통제하다
+react|반응하다, 반작용하다
+challenge|도전, 난관, 도전하다
+specialize|전문적으로 하다, 전공하다
+outcome|결과, 성과
+#15
+justify|정당화하다
+distribute|배포하다, 분배하다
+sue|고소하다, 소송을 제기하다
+regardless of|~에 상관없이
+radical|급진적인, 과격한, 급진주의자
+equivalent|동등한, 상당하는, 동등한 것
+witness|목격자, 증인, 목격하다, 증언하다
+promote|촉진하다, 홍보하다, 승진시키다
+territory|영토, 세력권
+diplomat|외교관
+fund|기금, 자금, 자금을 대다
+administration|관리, 경영, 행정부
+privilege|특권, 특혜, 특권을 주다
+owe|빚지다, 신세지다
+debt|빚, 부채
+democracy|민주주의, 민주국가
+region|지역, 지방, 영역
+commission|수수료, 위원회
+refuge|피난, 은신처, 위안
+dispute|논쟁, 분쟁, 논쟁하다, 반박하다
+immigration|(입국) 이민, 이주
+dominate|지배하다, 우세하다
+govern|통치하다, 지배[좌우]하다
+patent|특허, 특허권, 특허를 받다
+in charge of|~할 책임이 있는, ~을 담당하는
+commodity|상품, 물품, 일용품
+wield|(권력을) 행사하다, (무기를) 휘두르다
+executive|중역, 간부, 경영진, 중역의, 실행하는
+authority|권위, 당국
+suspect|의심하다, 용의자
+refund|환불, 환불하다
+domestic|국내의, 가정의
+imprison|투옥하다, 감금하다
+industrialize|산업화하다
+compromise|타협하다, 손상시키다, 타협
+ban|금지하다, 금지
+priority|우선 사항, 우선권
+property|재산, 특성
+candidate|후보자
+violate|위반하다, 침해하다
+#16
+volcanic|화산의, 화산 작용에 의한
+gas|기체, 가솔린
+temperature|온도, 기온, 체온
+tissue|조직, 화장지
+branch|나뭇가지, 지점, 분과
+hypothesis|가설, 가정
+astronomy|천문학
+mixture|혼합, 혼합물
+method|방법, 수단
+consist of|~으로 이루어지다[구성되다]
+glacier|빙하
+mammal|포유동물
+species|종(種), 종류
+survive|살아남다, 생존하다, 견디다
+migrate|이주하다, (새·동물이) 이동하다
+keep A from ~ing|A가 ~하는 것을 막다
+laboratory|실험실, 실험용의
+ray|빛, 광선
+burst|폭발하다, 터뜨리다, 파열
+fluid|유체, 유동체, 유동체의
+component|성분, 구성 요소, 부품, 구성하는
+particle|입자, 극소량
+vapor|증기, 수증기, 증발하다
+stem|줄기, 유래하다
+liquid|액체, 액체의, 유동체의
+gravity|중력, 중대성
+organism|유기체, 생물
+observation|관찰, 관측, (관찰에 따른) 의견
+predator|포식자, 약탈자
+skeleton|해골, 뼈대
+metal|금속
+toxic|독성의, 유독한
+habitat|서식지, 주거지
+layer|층, 층층이 쌓다
+vibrate|떨다, 진동하다, 울리다
+solid|고체, 고체의, 견고한
+nerve|신경
+extract|추출하다, 뽑아내다, 추출물
+come up with|~을 생각해 내다
+molecule|분자, 미량
+#17
+humanity|인류, 인간성, 인간애
+ritual|의식, 의식의, 의례적인
+conquer|정복하다, 극복하다, 이기다
+draft|초안, 밑그림, 초안을 작성하다
+colonial|식민지의
+prejudice|편견, 편견을 갖게 하다
+series|연속, 시리즈
+ultimate|궁극적인, 최고의, 최후의
+plot|줄거리, 음모, 음모를 꾸미다
+profound|심오한, 깊은
+myth|신화, (근거 없는) 사회적 통념
+philosophy|철학
+oppose|반대하다, 방해하다, 대항하다
+outline|윤곽을 그리다, 개요를 말하다, 개요, 윤곽
+ironically|반어적으로, 역설적으로
+bias|편견, 편향, 편견[선입견]을 갖게 하다
+ascend|오르다, 올라가다
+noble|귀족의, 고귀한, 귀족
+be derived from|~에서 유래하다, ~에서 파생되다
+substance|물질, 실체, 본질
+comic|희극의, 웃기는
+conventional|전통적인, 관습적인
+inherent|내재하는, 고유의, 타고난
+absolute|절대적인, 완전한
+tragic|비극의, 비참한
+take into account|~을 고려[참작]하다
+metaphor|비유, 은유
+heritage|유산
+translate|번역하다
+artificial|인공의, 인위적인, 인조의
+fiction|소설, 허구
+spell|철자를 말하다[쓰다], 마법, 한동안[잠깐]
+modify|수정하다, 변형하다
+context|(글의) 맥락, (사건의) 정황
+imply|함축하다, 암시하다
+simplify|단순화하다, 간소화하다
+shallow|얕은, 피상적인, 천박한
+empower|권능을 주다, 권한을 주다
+spirit|정신, 영혼
+paradoxically|역설적으로
+#18
+orchestra|오케스트라, 관현악단
+flash|번쩍이다, 번쩍임, 플래시
+craft|공예, 기술, 공들여 만들다
+magical|마법의
+architect|건축가
+harmonize|조화를 이루다, 화음을 넣다
+portrait|초상화
+collapse|무너지다, 붕괴하다
+abstract|추상적인, 개요, 추출하다, 요약하다
+proportion|비율, 부분, 균형
+elaborate|정교한, 공들인
+popularity|인기
+institute|연구소, 협회, 설립하다
+differ|다르다
+creative|창의적인
+authentic|진짜의, 진본[진품]인
+rehearse|연습[시연]하다, 리허설을 하다
+entrance|입장, 입구, 입학
+play a role in|(~에서) 역할을 하다
+be associated with|~와 관련[연관]되다
+perform|공연하다, 실행하다
+precious|귀중한, 소중한
+external|외부의
+imaginative|상상력이 풍부한, 상상의
+amuse|즐겁게 하다
+distinguish|구별하다, 식별하다
+encounter|(우연히) 만나다, 마주치다, 마주침
+impressive|인상적인, 감동적인
+socialize|사회화하다, 교제하다
+internal|내부의
+polish|닦다, 윤[광]내다, 다듬다, 광택제
+entertain|즐겁게 하다
+concrete|구체적인, 콘크리트
+compose|구성하다, 작곡하다, 조정하다
+memorial|기념물, 기념의, 추도의
+coordinate|조정하다, 동등한
+masterpiece|걸작, 명작
+classical|고전의, 클래식의
+theme|주제, 테마
+contrast|대조, 대비, 대조를 이루다
+#19
+spare|여분의, 예비의, 할애하다, 아끼다
+equation|방정식
+navigate|항해하다, 조종하다, 길을 찾다
+install|설치하다, 설비하다
+upload|업로드하다, 업로드
+multiply|곱하다, 크게 증가시키다
+circuit|회로, 순환
+passenger|승객
+manual|수동의, 육체노동의, 설명서
+mechanical|기계의, 역학의, (행동이) 기계적인
+have A in common|A를 공통점으로 가지다
+activate|작동시키다, 활성화시키다
+virtual|가상의, 사실상의
+ride|(탈것을) 타다, 승마하다, 타고 가기
+minimize|최소화하다
+visual|시각의, 눈에 보이는, 시각 자료
+numerous|다수의, 수많은
+angle|각도
+accelerate|가속하다, 촉진하다
+maximize|최대화하다
+recharge|충전하다, 재충전하다
+rough|거친, 대강의
+nuclear|원자력의, 핵의
+aircraft|항공기
+shipment|수송, 선적, 수송품
+inspect|(세밀히) 조사하다
+rush|서두르다, 돌진하다
+bump|부딪치다, 혹
+automatic|자동의, 무의식적인
+commute|통근하다, 통근, 통근 거리[시간]
+turn A into B|A를 B로 바꾸다
+crash|추락하다, 충돌하다, 추락, 충돌
+assemble|조립하다, 모으다
+transport|수송하다, 운반하다, 수송
+loosen|풀다, 느슨하게 하다
+sort|종류, 부류, 분류하다
+astronaut|우주 비행사
+electronic|전자의
+download|다운로드하다, 다운로드
+statistics|통계, 통계자료, 통계학
+#20
+symptom|증상, 징후
+dietary|음식물의, 식이요법의, 규정식
+chronic|만성적인, 장기간의
+suffer from|~으로 고통받다, ~을 앓다
+fatigue|피로
+bleed|피를 흘리다, 출혈하다
+cure|치료하다, 고치다, 치유(법)
+stroke|타격, 뇌졸중
+track|(경기용) 트랙, 자국, 추적하다
+immune|면역성의
+faint|기절하다, 희미한
+have an effect on|~에 영향을 미치다
+posture|자세, 자세를 취하다
+digestion|소화, 소화력
+portion|일부, 1인분, 분배하다
+edible|먹을 수 있는, 식용의
+opponent|반대자, 경기 상대
+scent|향기, 냄새
+fiber|섬유, 섬유질
+recipe|조리법, 비법, 비결
+physical|신체의, 물질[물리]적인
+extreme|극심한, 극단의, 극도, 극단
+row|줄, 열, 노를 젓다
+heal|치료하다, 치유되다
+breath|숨, 호흡
+surgery|수술, 외과
+stretch|(팔다리 등을) 뻗다, 늘리다, 뻗기, 스트레칭, 신축성
+flexible|구부릴 수 있는, 유연한, 융통성 있는
+therapy|치료, 요법
+target|목표, 과녁, 목표로 삼다, 겨냥하다
+muscle|근육, 근력
+pregnant|임신한
+diagnose|진단하다
+obesity|비만
+spill|쏟다, 흘리다, 유출
+flavor|맛, 풍미, 향미(료)
+stir|휘젓다, 자극하다, 휘젓기, 동요
+starve|굶주리다, 굶기다, 갈망하다
+nutrient|영양소, 영양분
+prescribe|처방하다, 규정하다
+#21
+bother|괴롭히다, 성가시게 하다, 성가심
+trigger|방아쇠를 당기다, 유발하다, 방아쇠
+evaluate|평가하다
+recruit|모집하다, 징집하다, 신병, 신입사원
+score|악보, 점수, 득점하다
+formal|공식적인, 형식적인, 정규적인
+argue|주장하다, 논쟁하다
+collective|집단의, 공동의, 집단
+disguise|위장하다, 변장하다, 위장
+assist|돕다, 조력
+voluntary|자발적인, 자원봉사의
+explanation|설명, 해명
+command|명령하다, 지휘하다, 명령, 통솔
+enroll|등록하다
+invade|침략하다, 침입하다
+policy|정책, 방침
+range|범위, 폭, 영역, (~에) 이르다
+award|수여하다, 상, 상금
+intellectual|지적인, 지성의, 지식인
+typical|전형적인, 보통의
+guidance|지도, 안내
+inevitable|피할 수 없는, 당연한
+result from|~에서 기인하다, ~에서 비롯되다
+instruct|가르치다, 지시하다
+assess|평가하다, 산정하다
+interact|상호 작용하다, 교류하다
+intermediate|중간의, 중급의
+get rid of|~을 제거하다, ~을 처리하다
+captive|사로잡힌, 감금된, 포로
+academic|학업의, 학구적인
+gratitude|감사
+discipline|훈육하다, 규율, 훈육, 학과
+pupil|학생, 눈동자
+isolate|고립시키다, 격리하다
+attempt|시도하다, 시도
+presentation|발표, 설명, 제출
+grant|수여하다, 인정하다, 보조금
+admire|존경하다, 감탄하다
+aid|돕다, 조력하다, 지원, 도움
+strict|엄격한
+#22
+afraid|두려워하는
+optimistic|낙관적인, 낙관하는
+anxiety|불안, 걱정, 염려
+favorable|호의적인, 우호적인
+assumption|가정, 추측, 인수
+relief|안도, 구조, 완화
+interfere|간섭하다, 방해하다
+identify|확인하다, 식별하다, 동일시하다
+manipulate|조종하다, (능숙하게) 다루다
+out of place|상황에 맞지 않은, 제자리에 있지 않은
+uneasy|불안한, 불편한
+mental|정신의, 마음의, 지적인
+frightened|깜짝 놀란, 겁먹은
+associate|연상하다, 연관 짓다, 동료
+boost|북돋우다, 증가시키다, 향상, 증가, 격려
+persuade|설득하다
+convince|설득하다, 확신시키다
+overwhelm|압도하다, 사로잡다
+stress|스트레스, 강조, 강조하다, 압박하다
+intend|~할 작정이다, 의도하다
+innate|타고난, 선천적인, 고유의
+desperate|절박한, 필사적인, 자포자기한
+subjective|주관적인, 주관의
+curiosity|호기심
+illusion|환영, 환상, 착각
+ensure|보장하다, 확보하다
+undergo|경험하다, 겪다
+cheat|속이다, 부정행위를 하다
+end up ~ing|결국 ~이 되다, 결국 ~하다
+burden|짐, 부담, ~에게 짐을 지우다
+attribute|~의 탓[덕분]으로 돌리다, 속성, 자질
+sudden|갑작스러운
+skeptical|회의적인, 의심 많은
+psychology|심리, 심리학
+exclude|제외하다, 배제하다
+ignorant|무지한, 무식한
+stable|안정된, 견고한
+complex|복잡한, 콤플렉스, 복합체
+intervene|간섭하다, 개입하다, 중재하다
+distraction|집중을 방해하는 것, 주의 산만
+#23
+lessen|줄다, 완화시키다
+enhance|높이다, 향상시키다
+compelling|설득력 있는, 강력한
+visible|(눈에) 보이는
+column|칼럼, 기둥
+respondent|응답자
+get in touch with|~와 연락[접촉]하다
+portable|휴대용의, 이동이 쉬운
+variable|변수, 변하기 쉬운
+deliver|배달하다, 연설하다, 분만하다
+transmit|보내다, 전송하다, 전염시키다
+medium|매체, 수단, 방법, 중간의
+union|조합, 연합, 동맹
+appealing|매력적인, 흥미를 끄는
+convey|전(달)하다, 운반하다
+verbal|말의, 언어의, 구두의
+stamp|우표, 도장, 날인하다, 발을 구르다
+brief|간결한, 잠시의, 짧은 보고, 요약하다
+viewer|시청자, 관객
+signal|신호를 보내다, 암시하다, 신호
+envelope|봉투
+collect|수집하다, 모으다, 수신자 부담의
+feel free to do|자유롭게[마음대로] ~하다
+affair|일, 문제, 사건
+limitation|제한, 한계
+mobile|움직이기 쉬운, 기동성의
+illustrate|설명하다, 삽화를 넣다
+transaction|거래, 매매, 처리(과정)
+announce|발표하다, 알리다
+leak|누설하다, 새다, 새는 곳, 누출
+obscure|분명치 않은, 모호한, 모호하게 하다
+informative|정보를 주는, 유익한
+commercial|광고, 상업의
+wrap|싸다, 포장하다
+satellite|(인공)위성
+evident|분명한, 눈에 띄는
+pile|더미, 쌓아 놓은 것, 쌓다
+broadcast|방송하다, 널리 알리다
+audience|청중, 관중, 시청자
+diminish|감소하다, 약화시키다
+#24
+surface|표면, 외관, 수면으로 올라오다, (갑자기) 드러나다
+accumulate|축적하다, 축적되다, 모으다
+transform|변형시키다, 바꾸다
+recycle|재활용하다
+cherish|소중히 하다
+fossil|화석
+pesticide|살충제
+suitable|적절한, 적합한
+generate|발생시키다, 만들어 내다
+endangered|멸종 위기에 처한, 위험에 빠진
+purify|깨끗이 하다, 정화하다
+discard|버리다, 폐기하다
+conserve|보존[보호]하다, 아끼다
+wasteful|낭비하는, 헛된
+sweep|쓸다, 휩쓸다, 쓸기
+resource|자원, 물자
+landfill|쓰레기 매립지
+litter|쓰레기, 버리다, 어지럽히다
+acid|산(酸), 산성의
+rainforest|열대 우림
+landscape|풍경, 경치
+fragile|부서지기 쉬운, 취약한
+straw|빨대, 짚, 지푸라기
+cliff|절벽
+fabric|직물, 천, (사회·건물 등의) 구조
+dispose of|~을 버리다, ~을 처리하다[없애다]
+utilize|활용하다, 이용하다
+convert|전환하다, 바꾸다
+pollution|오염
+ecosystem|생태계
+filter|필터, 여과 장치, 여과하다, 거르다
+peak|산봉우리, 정상, 정점, 절정에 이르다
+remain|남아 있다, 여전히 ~인 채로 있다
+steep|가파른, 급격한
+atmosphere|대기(권), 분위기
+raw|날것의, 가공하지 않은
+incline|경사, 경사지다, (마음이) 기울다
+chances are that|아마 ~일 것이다, ~할 가능성이 충분하다
+threaten|위협하다, 협박하다
+reduce|줄이다, 감소시키다
+#25
+melt|녹다, 녹이다
+native|토착의, 원산의, 원주민
+hatch|부화하다
+harvest|수확하다, 수확, 수확물
+light|가벼운, 밝은, 밝히다, 빛
+tide|조수(潮水), 조류, 흐름
+wave|파도, 물결, 파도치다, 흔들다
+drain|물을 빼내다, 배수하다, 소모시키다, 배수관, 소모
+earthquake|지진
+shadow|그림자, 그늘, 그늘지게 하다
+temperate|(기후가) 온화한, (행동이) 차분한
+pest|해충, 골칫거리
+take over|~을 차지하다, ~을 인계받다, ~을 인수하다
+creature|창조물, 생물
+sufficient|충분한
+enrich|비옥하게 하다, 풍요롭게 하다
+durable|내구성이 있는
+fertile|비옥한, 번식력이 있는
+originate|유래하다, 발생하다, 고안하다
+ripe|익은, 숙성한
+agriculture|농업
+barren|척박한, 결실이 없는
+drought|가뭄
+transplant|옮겨 심다, 이식하다, 이식
+freeze|얼다, 동결시키다
+weed|잡초, 잡초를 제거하다
+take advantage of|~을 이용하다, ~을 활용하다
+eruption|폭발, 분화
+folk|민속의, 민간의, 사람들
+humid|습한, 습기 찬
+crop|농작물, 수확물
+cultivate|경작하다, (작물을) 재배하다, 기르다
+float|뜨다, 떠다니다
+climate|기후
+phenomenon|현상
+annual|연례의, 연간의
+tropical|열대의, 열대 지방의
+resistant|저항력이 있는, 저항하는, 잘 견디는
+intense|극심한, 치열한
+fierce|사나운, 극심한
+#26
+wonder|궁금해하다, 놀라다, 놀라운 것
+custom|관습, 풍습, 관세, 세관, 맞춘, 주문 제작한
+optional|선택적인
+vain|헛된, 허영심이 많은
+regard|존경, 존중, 관련, 안부, ~으로 간주하다[여기다]
+yield|내다, 산출하다, 산출량, 양도하다, 굴복하다
+instinct|본능
+expand|확대하다, 확장하다
+extinct|멸종한, 사라진
+mess|엉망, 혼란한 상태, 더럽히다
+be known as|(자격·별칭) ~으로 알려져 있다
+famine|기근, 기아
+develop|발달하다, 발달시키다, 개발하다, (병·문제가) 생기다, 발생하다, (필름을) 현상하다
+literal|문자 그대로의, 문자(상)의
+expend|소비하다, 쓰다
+air|공기, 공중, 항공, 방송하다
+be known for|(이유) ~으로[때문에] 유명하다
+considerate|사려 깊은, 배려하는
+check|확인하다, 검사하다, 검사, 수표, 계산서
+cite|인용하다
+vogue|유행
+site|장소, 위치, 현장
+still|조용한, 정지한, 훨씬, 더욱, 그럼에도 불구하고
+feminine|여성의, 여성스러운
+sacred|신성한, 성스러운
+correct|맞는, 올바른, 정정하다, 바로잡다
+tip|(뾰족한) 끝, 조언, 팁, 사례금
+literary|문학의, 문학적인
+optimal|최적의, 최상의
+vague|모호한
+charge|요금을 청구하다, 요금, 맡기다, 책임, 담당, 비난하다, 고발하다, 혐의, 고발, 충전하다
+vein|정맥, 맥락
+scared|무서워하는
+considerable|상당한, 꽤 많은
+optical|시각적인, 광학의
+wander|(이리저리) 돌아다니다, 배회하다
+object|사물, 물체, 목표, 목적, 대상, 반대하다
+literate|읽고 쓸 수 있는
+account|예금, 은행 계좌, 이유, 근거, 설명하다, 해명하다, 책임지다, 설명, 이야기, 차지하다
+mass|덩어리, 집단, 부피, 질량, 대량의, 대중의
+#27
+character|성격, 특징, 등장인물, 글자
+grave|무덤, 묘, 심각한, 중대한, 중요한
+successive|잇따른, 연속하는
+contract|계약서, 계약, 계약하다, 수축하다, 줄어들다, (병에) 걸리다
+flame|불길, 불꽃
+imitate|모방하다, 흉내 내다
+inquire|묻다
+respectable|존경할 만한
+principle|원칙, 원리, 신념
+successful|성공적인
+absurd|터무니없는, 불합리한
+complement|보완, 보충, 보완하다
+bear|곰, 참다, 견디다, 낳다, (열매를) 맺다
+cooperation|협동, 협력, 협조
+corporation|기업, 회사, 법인, 조합
+sound|소리, 소리를 내다, ~인 것 같다, ~처럼 들리다, 건전한, 깊게, 푹
+call off|중지하다, 취소하다
+compliment|칭찬, 칭찬하다
+carve|조각하다, 새기다
+hold|잡고[쥐고] 있다, 들다, 개최하다, 열다, 두다, 유지하다, 담다, 수용하다
+principal|교장, 우두머리, 주요한, 중요한
+call for|~을 요구[요청]하다, ~을 필요로 하다
+lie (1)|거짓말하다, 거짓말
+absorb|흡수하다
+frame|뼈대, 틀, 액자
+require|필요로 하다, 요구하다
+initiate|시작[개시]하다
+subject|주제, 과목, 학과, 피실험자, ~을 받기 쉬운, ~될 수 있는
+count|세다, 계산하다, 셈, 계산, 총계, 중요하다, 간주하다[여기다]
+defeat|패배시키다, 패배
+lay|놓다, 두다, (알을) 낳다
+respective|각각의
+defect|결함, 결점
+balance|균형을 잡다, 균형, 잔고, 잔액, 저울
+bill|청구서, 계산서, 지폐, 법안, (새의) 부리
+curve|곡선, 커브
+lie (2)|눕다, (~에) 있다
+acquire|얻다, 획득하다, 습득하다
+present|현재의, 현재, 있는, 존재하는, 출석한, 선물, 제시하다, (보여) 주다, 발표하다
+draw|(선으로) 그리다, 끌어당기다, (관심을) 끌다, (결론을) 내다[도출하다]
+#28
+inspire|고무[격려]하다, 영감을 주다
+be concerned about|~을 염려하다, ~을 걱정하다
+evolution|진화, 발전
+conduct|수행하다, 지휘하다, 안내하다, 안내, (열·전기를) 전도하다, 행동
+calculate|계산하다
+revolution|혁명, 회전
+rate|비율, 속도, 요금, 평가하다
+press|누르다, 강요하다, 재촉하다, 언론, 출판
+emergence|출현, 발생
+conscious|의식하는, 의식이 있는, 의도적인
+feature|특징, ~을 특징으로 하다, 이목구비, 특집 기사[방송]
+fair|공평한, 공정한, 상당한, 아름다운, 매력적인, (날씨가) 맑은, 박람회
+confirm|확인하다, 승인하다, (사실임을) 입증하다
+terrible|끔찍한, 심한, 지독한
+term|기간, 학기, 용어, 사이, 관계, 조건
+book|책, 서적, 예약하다
+emergency|비상사태
+terrific|아주 멋진, 훌륭한
+loyal|충성스러운, 충실한
+neutral|중립의, 중성의
+stimulate|자극[격려]하다, 관심을 불러일으키다
+personnel|인원, 직원, 인사과
+depend|의존하다
+raise|올리다, 들어올리다
+conform|따르다, 순응하다
+royal|왕의, 왕국의
+fine|벌금, 벌금을 부과하다, 훌륭한, 좋은, 고운, 미세한, (날씨가) 맑은[좋은]
+conscience|양심
+condition|상태, 환경, 상황, 조건, 조항
+solution|해결, 해결책, 용액
+be concerned with|~와 관련이 있다, ~에 관심이 있다
+defend|방어[수비]하다, 변호하다
+neural|신경(계통)의
+current|현재의, 흐름, 경향, 추세, 전류
+rise|오르다, 올라가다
+circulate|순환하다
+simulate|모의 실험하다
+personal|개인적인
+critical|비판적인, 중요한, 중대한, 결정적인, 위기의
+expire|(기한이) 만료되다
+#29
+be engaged in|~에 종사하고 있다, ~에 열중하다
+hospitality|환대, 접대
+consistent|일관된, (의견·언행 등이) 일치하는, 모순 없는
+be engaged to|~와 약혼한 사이다
+hostility|적대감
+appreciate|진가를 알아보다, (제대로) 이해하다, 감사하다, 고마워하다, 감상하다
+saw|톱, 톱질하다
+explore|탐험하다
+company|함께 있는 사람들, 친구, 동석, 동행, 회사
+state|상태, 국가, 말하다, 진술하다
+statue|조각상
+waist|허리
+suit|정장, 소송, 맞다, 어울리다
+correspond|일치하다, 해당[상응]하다, 서신을 주고받다, 조화를 이루다
+sow|(씨를) 뿌리다, 심다
+article|기사, 물건, 물품, 조항, 조건
+desert|사막
+explode|폭발하다, 터뜨리다
+precede|~에 앞서다[선행하다]
+ethical|윤리적인
+constitute|구성하다, ~이 되다
+status|지위, 신분, 상황
+proceed|나아가다, (계속) 진행하다
+addiction|중독, 열중
+sew|바느질하다, 꿰매다
+brake|브레이크, 제동 장치
+figure|수치, 모습, 몸매, 인물, 사람, 모양, 무늬, 이해하다, 생각해 내다
+post|기둥, 우편, 우편물, 붙이다, 게시하다, (우편물을) 발송하다
+dessert|후식, 디저트
+substitute|대신하다, 교체하다, 대리자, 대용품
+addition|추가, 첨가, 덧셈
+constant|불변의, 끊임없는
+ethnic|민족의, 종족의
+break|휴식, 부서지다, 고장 나다, 쉬다, 어기다
+waste|낭비, 폐기물, 낭비하다
+reflect|반사하다, 반영하다, 심사숙고하다, 회고하다
+case|경우, 사례, 사건, 문제, 소송, 상자, 용기
+reserve|예약하다, 따로 남겨 두다, 보유하다, 매장량, 비축, 보호 구역
+dismiss|해산시키다, 해고하다, (생각 등을) 떨쳐 버리다
+decline|감소하다, 하락하다, 감소, 하락, 거절하다, 아래로 경사지다, 아래를 향하다
+#30
+address|주소, 연설하다, 말하다
+release|석방하다, 놓아주다, 석방, 해방, 방출하다, 방출, 발표하다, 공개하다, 발표, 공개
+interrupt|방해하다, 중단하다
+issue|문제, 쟁점, 발행, 호, (책 등을) 출판하다, 발행하다, 발급하다, 나오다
+interpret|해석하다, 이해하다
+make up for|~을 보충하다, ~을 보상하다
+flight|비행, 항공편
+excess|초과, 과도, 초과한, 여분의
+make up|~을 구성[형성]하다, ~을 지어내다, 화장하다
+flat|평평한, 납작한, 바람이 빠진, 펑크 난, 아파트(英)
+board|판, 칠판, 이사회, 위원회, 탑승하다, 하숙하다, 기숙사에 살다
+competitive|경쟁적인, 경쟁력 있는
+reason|이유, 변명, 이성, 추론하다, 생각하다
+phase|단계, 국면
+attitude|태도
+effect|효과, 영향, 결과
+phrase|어구, 구
+adopt|채택하다, 입양하다
+moral|도덕의, 도덕적인
+spring|봄, 샘, 용수철, (갑자기) 튀다[뛰다]
+cover|덮다, 가리다, 담당하다, 다루다, 보도하다, 취재하다, 표지
+adapt|적응하다, 조정하다
+aptitude|적성, 소질, 경향
+mediate|중재하다
+content|내용(물), 목차, 만족하는, 만족시키다, 함(유)량
+even|평평한, 수평의, 짝수의, 공정한, 공평한, 심지어, ~조차, 훨씬
+access|접근, 입장, 접근하다, 이용하다, 접속하다
+simultaneously|동시에
+comparative|비교를 통한, 비교의, 상대적인
+margin|차이, 수익, 가장자리
+block|사각형 덩어리, 구역, 블록, 막다, 방해하다
+mortal|죽을 운명인, 치명적인
+meditate|명상하다, 묵상하다
+altitude|고도, 높이
+fright|놀람, 두려움
+morale|사기, 의욕
+spontaneously|자발적으로, 자연스럽게
+council|의회, 회의
+counsel|조언, 상담, 조언하다, 상담하다
+affect|영향을 미치다
+  </script>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+
+    // 안전한 스토리지 헬퍼 (메모리 폴백 포함)
+    const memStore = {};
+    const safeStorage = {
+      get(k) {
+        try { return window.localStorage.getItem(k); } catch (_) { return memStore[k] ?? null; }
+      },
+      set(k, v) {
+        memStore[k] = v;
+        try { window.localStorage.setItem(k, v); } catch (_) {}
+      }
+    };
+
+    const KEYS = {
+      stars: 'wm2023_v6_stars',
+      custom: 'wm2023_v6_custom',
+      history: 'wm2023_v6_history'
+    };
+
+    const INIT_DAY1_STARS = new Set([
+      'advanced','indifferent','refuse','practical','express','superior',
+      'inferior','fade','emerge','grief','slight','carry out'
+    ]);
+
+    const DEFAULT_HISTORY = [{
+      id: 'init-perfect-120',
+      date: '2026.12.19 15:42',
+      title: '120단어 시험',
+      type: '종합',
+      score: 100,
+      correct: 120,
+      total: 120,
+      duration: '08:39',
+      wrongs: []
+    }];
+
+    // 앱 전역 상태
+    let baseWords = [];
+    let customWords = [];
+    let starSet = new Set();
+    let historyList = [];
+
+    let activeTab = 'list';
+    let selectedDays = new Set([1]); // 1..30, 'custom'
+    let listFilter = 'all'; // 'all' | 'star'
+    let listSearch = '';
+    let hideKo = false, hideEn = false;
+    let listOrderIds = null;
+
+    // 회독 상태
+    let studyScope = 'all';
+    let studyDeck = [];
+    let studyIdx = 0;
+    let studyWrong = [];
+    let studyRevealed = false;
+
+    // 시험 상태
+    let examSubTab = 'setup';
+    let examDays = new Set([1]);
+    let examType = 'mcq'; // 'mcq' | 'ko' | 'spell'
+    let examCount = 40;   // 10 | 20 | 40 | 0(전체)
+    let examQuestions = [];
+    let examIdx = 0;
+    let examOk = 0, examNo = 0;
+    let examWrongs = [];
+    let examTimerId = null;
+    let examStartMs = 0;
+    let examLocked = false;
+    let expandedHistId = null;
+    let pendingDelHistId = null;
+
+    // 인쇄 상태
+    let printScope = 'all';
+    let printMode = 'en'; // 'en' | 'ko' | 'mix'
+    let printDeck = [];
+
+    // PWA 설치 프롬프트
+    let deferredPrompt = null;
+
+    // 토스트
+    let toastTimer = null;
+    function toast(msg) {
+      const el = $('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    // 데이터 파싱 및 로드
+    function loadDB() {
+      const raw = ($('vocab-data')?.textContent || '').trim().split('\n');
+      let curDay = 1, idxInDay = 0;
+      baseWords = [];
+      for (const line of raw) {
+        const t = line.trim();
+        if (!t) continue;
+        if (t.startsWith('#')) {
+          curDay = parseInt(t.slice(1), 10) || 1;
+          idxInDay = 0;
+        } else {
+          const bar = t.indexOf('|');
+          if (bar > 0) {
+            idxInDay++;
+            const en = t.slice(0, bar).trim();
+            const ko = t.slice(bar + 1).trim();
+            baseWords.push({ id: `d${curDay}_${idxInDay}`, day: curDay, en, ko });
+          }
+        }
+      }
+
+      // 별표 로드
+      try {
+        const saved = safeStorage.get(KEYS.stars);
+        if (saved) {
+          starSet = new Set(JSON.parse(saved));
+        } else {
+          starSet = new Set();
+          baseWords.forEach(w => {
+            if (w.day === 1 && INIT_DAY1_STARS.has(w.en.toLowerCase())) starSet.add(w.id);
+          });
+          saveStars();
+        }
+      } catch (_) { starSet = new Set(); }
+
+      // 내 단어장 로드
+      try {
+        const saved = safeStorage.get(KEYS.custom);
+        customWords = saved ? JSON.parse(saved) : [];
+        if (!Array.isArray(customWords)) customWords = [];
+      } catch (_) { customWords = []; }
+
+      // 시험 기록 로드
+      try {
+        const saved = safeStorage.get(KEYS.history);
+        if (saved) {
+          historyList = JSON.parse(saved);
+          if (!Array.isArray(historyList)) historyList = DEFAULT_HISTORY.slice();
+        } else {
+          historyList = DEFAULT_HISTORY.slice();
+          saveHistory();
+        }
+      } catch (_) { historyList = DEFAULT_HISTORY.slice(); }
+    }
+
+    function saveStars() { safeStorage.set(KEYS.stars, JSON.stringify([...starSet])); }
+    function saveCustom() { safeStorage.set(KEYS.custom, JSON.stringify(customWords)); }
+    function saveHistory() { safeStorage.set(KEYS.history, JSON.stringify(historyList)); }
+
+    function allWords() { return baseWords.concat(customWords); }
+
+    function getWordsByDaySet(daySet, onlyStar = false) {
+      return allWords().filter(w => {
+        const matchDay = w.day === 'custom' ? daySet.has('custom') : daySet.has(w.day);
+        if (!matchDay) return false;
+        return onlyStar ? starSet.has(w.id) : true;
+      });
+    }
+
+    function formatDaySetLabel(daySet) {
+      if (daySet.size === 0) return '선택 없음';
+      const nums = [...daySet].filter(x => typeof x === 'number').sort((a, b) => a - b);
+      const hasCustom = daySet.has('custom');
+      if (nums.length === 30 && !hasCustom) return '전체 (DAY 1~30)';
+      if (nums.length === 1 && !hasCustom) return `DAY ${nums[0]}`;
+      if (nums.length === 0 && hasCustom) return '내 단어장';
+      const parts = [];
+      if (nums.length > 0) {
+        const isCont = nums[nums.length - 1] - nums[0] + 1 === nums.length;
+        parts.push(isCont && nums.length > 1 ? `DAY ${nums[0]}~${nums[nums.length - 1]}` : `DAY ${nums.slice(0, 3).join(',')}${nums.length > 3 ? ` 외 ${nums.length - 3}` : ''}`);
+      }
+      if (hasCustom) parts.push('내 단어장');
+      return parts.join(' + ');
+    }
+
+    // 상단 바 업데이트
+    function updateHeaderBar() {
+      const words = getWordsByDaySet(selectedDays);
+      $('day-label-text').textContent = formatDaySetLabel(selectedDays);
+      $('day-label-count').textContent = words.length;
+      const totalCnt = allWords().length;
+      $('header-sub').textContent = `워드마스터 고등 Basic (2023) · ${totalCnt.toLocaleString()}단어`;
+      listOrderIds = null;
+      if (activeTab === 'list') renderWordList();
+      if (activeTab === 'study') initStudyDeck();
+      if (activeTab === 'print') initPrintDeck();
+    }
+
+    // 탭 전환
+    function switchTab(tab) {
+      activeTab = tab;
+      ['list', 'study', 'exam', 'print'].forEach(t => {
+        $(`tab-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const on = btn.dataset.tab === tab;
+        btn.classList.toggle('text-indigo-600', on);
+        btn.classList.toggle('font-extrabold', on);
+        btn.classList.toggle('text-slate-400', !on);
+        btn.classList.toggle('font-bold', !on);
+      });
+      if (tab === 'list') renderWordList();
+      if (tab === 'study') initStudyDeck();
+      if (tab === 'exam') { updateExamSetupUI(); renderHistory(); }
+      if (tab === 'print') initPrintDeck();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // [탭 1] 단어장 렌더링
+    function renderWordList() {
+      const base = getWordsByDaySet(selectedDays);
+      const starCnt = base.filter(w => starSet.has(w.id)).length;
+      $('cnt-all').textContent = base.length;
+      $('cnt-star').textContent = starCnt;
+
+      $('filter-all').className = listFilter === 'all'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-indigo-700 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+      $('filter-star').className = listFilter === 'star'
+        ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-amber-600 shadow-sm'
+        : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600';
+
+      $('btn-hide-ko').className = hideKo
+        ? 'px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold'
+        : 'px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold';
+      $('btn-hide-en').className = hideEn
+        ? 'px-3 py-1.5 rounded-xl bg-indigo-600 text-white text-xs font-bold'
+        : 'px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-xs font-bold';
+
+      let list = listFilter === 'star' ? base.filter(w => starSet.has(w.id)) : base.slice();
+      if (listOrderIds) {
+        const map = new Map(list.map(w => [w.id, w]));
+        list = listOrderIds.map(id => map.get(id)).filter(Boolean);
+      }
+      const q = listSearch.trim().toLowerCase();
+      if (q) list = list.filter(w => w.en.toLowerCase().includes(q) || w.ko.toLowerCase().includes(q));
+
+      const box = $('word-list-container');
+      if (list.length === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-bold text-slate-400">표시할 단어가 없습니다.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(w => {
+        const starred = starSet.has(w.id);
+        const dayTag = w.day === 'custom' ? '내 단어' : `D${w.day}`;
+        return `
+          <div class="word-row bg-white rounded-2xl border border-slate-200 px-3.5 py-3 flex items-center gap-3 active:bg-slate-50 transition">
+            <button data-star-id="${esc(w.id)}" type="button" class="star-btn text-xl leading-none shrink-0 ${starred ? 'text-amber-400' : 'text-slate-300'}" aria-label="별표">
+              ${starred ? '★' : '☆'}
+            </button>
+            <div class="flex-1 min-w-0 grid grid-cols-1 sm:grid-cols-2 gap-1 sm:gap-3 items-center cursor-pointer reveal-tap">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 text-[10px] font-bold shrink-0">${dayTag}</span>
+                <span class="en-text text-sm font-extrabold text-slate-900 truncate ${hideEn ? 'masked' : ''}">${esc(w.en)}</span>
+              </div>
+              <div class="ko-text text-xs font-medium text-slate-600 leading-snug break-keep ${hideKo ? 'masked' : ''}">${esc(w.ko)}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    // [탭 2] 빠른 회독
+    function initStudyDeck(customDeck = null) {
+      studyDeck = customDeck ? customDeck.slice() : getWordsByDaySet(selectedDays, studyScope === 'star');
+      studyIdx = 0;
+      studyWrong = [];
+      studyRevealed = false;
+      $('study-scope-all').className = studyScope === 'all' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
+      $('study-scope-star').className = studyScope === 'star' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
+      renderStudyCard();
+    }
+
+    function renderStudyCard() {
+      if (studyDeck.length === 0) {
+        $('study-active-view').classList.add('hidden');
+        $('study-done-view').classList.remove('hidden');
+        $('study-done-summary').textContent = '선택한 범위에 학습할 단어가 없습니다.';
+        $('btn-study-retry-wrong').classList.add('hidden');
+        return;
+      }
+      if (studyIdx >= studyDeck.length) {
+        $('study-active-view').classList.add('hidden');
+        $('study-done-view').classList.remove('hidden');
+        const ok = studyDeck.length - studyWrong.length;
+        $('study-done-summary').textContent = `총 ${studyDeck.length}단어 중 ${ok}개 알아요 / ${studyWrong.length}개 몰라요`;
+        $('btn-study-retry-wrong').classList.toggle('hidden', studyWrong.length === 0);
+        return;
+      }
+      $('study-active-view').classList.remove('hidden');
+      $('study-done-view').classList.add('hidden');
+      const w = studyDeck[studyIdx];
+      $('study-progress-text').textContent = `${studyIdx + 1} / ${studyDeck.length}`;
+      $('study-wrong-badge').textContent = `모름 ${studyWrong.length}`;
+      $('study-progress-bar').style.width = `${Math.round(((studyIdx) / studyDeck.length) * 100)}%`;
+      $('study-card-day').textContent = w.day === 'custom' ? '내 단어장' : `DAY ${w.day}`;
+      $('study-card-en').textContent = w.en;
+      $('study-card-ko').textContent = w.ko;
+      $('study-card-ko').classList.toggle('hidden', !studyRevealed);
+      $('study-card-hint').classList.toggle('hidden', studyRevealed);
+    }
+
+    // [탭 3] 시험 모드
+    function switchExamSub(sub) {
+      examSubTab = sub;
+      $('exam-sub-setup').className = sub === 'setup' ? 'py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-700 shadow-sm' : 'py-2 rounded-xl text-xs font-extrabold text-slate-600';
+      $('exam-sub-history').className = sub === 'history' ? 'py-2 rounded-xl text-xs font-extrabold bg-white text-indigo-700 shadow-sm' : 'py-2 rounded-xl text-xs font-extrabold text-slate-600';
+      $('exam-setup-view').classList.toggle('hidden', sub !== 'setup');
+      $('exam-history-view').classList.toggle('hidden', sub !== 'history');
+      $('exam-run-view').classList.add('hidden');
+      $('exam-result-view').classList.add('hidden');
+      stopExamTimer();
+      if (sub === 'setup') updateExamSetupUI();
+      if (sub === 'history') renderHistory();
+    }
+
+    function renderDayGrid(containerId, daySet) {
+      const el = $(containerId);
+      let html = '';
+      for (let d = 1; d <= 30; d++) {
+        const on = daySet.has(d);
+        html += `<button data-gday="${d}" type="button" class="py-1.5 rounded-lg text-xs font-extrabold border transition ${on ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-600 border-slate-200'}">D${d}</button>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function updateExamSetupUI() {
+      renderDayGrid('exam-day-grid', examDays);
+      const onlyStar = $('exam-star-only').checked;
+      const pool = getWordsByDaySet(examDays, onlyStar);
+      $('exam-pool-badge').textContent = `${pool.length}단어 선택됨`;
+      $('exam-sel-custom').className = examDays.has('custom')
+        ? 'px-2.5 py-1.5 rounded-lg bg-amber-500 text-white text-[11px] font-bold'
+        : 'px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold';
+    }
+
+    function stopExamTimer() {
+      if (examTimerId) { clearInterval(examTimerId); examTimerId = null; }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startExam(customPool = null, customTitle = null) {
+      const onlyStar = $('exam-star-only').checked;
+      let pool = customPool ? customPool.slice() : getWordsByDaySet(examDays, onlyStar);
+      if (pool.length === 0) { toast('출제할 단어가 없습니다.'); return; }
+      pool = shuffle(pool);
+      if (!customPool && examCount > 0 && pool.length > examCount) {
+        pool = pool.slice(0, examCount);
+      }
+      examQuestions = pool;
+      examIdx = 0;
+      examOk = 0;
+      examNo = 0;
+      examWrongs = [];
+      examLocked = false;
+      examStartMs = Date.now();
+      examQuestions._title = customTitle || `${formatDaySetLabel(examDays)}${onlyStar ? ' (★)' : ''}`;
+
+      $('exam-setup-view').classList.add('hidden');
+      $('exam-history-view').classList.add('hidden');
+      $('exam-result-view').classList.add('hidden');
+      $('exam-run-view').classList.remove('hidden');
+
+      stopExamTimer();
+      $('exam-timer').textContent = '00:00';
+      examTimerId = setInterval(() => {
+        $('exam-timer').textContent = formatTime(Math.floor((Date.now() - examStartMs) / 1000));
+      }, 500);
+
+      renderExamQuestion();
+    }
+
+    function renderExamQuestion() {
+      if (examIdx >= examQuestions.length) { finishExam(); return; }
+      examLocked = false;
+      const w = examQuestions[examIdx];
+      $('exam-q-idx').textContent = `${examIdx + 1} / ${examQuestions.length}`;
+      $('exam-live-ok').textContent = examOk;
+      $('exam-live-no').textContent = examNo;
+      $('exam-q-badge').textContent = w.day === 'custom' ? '내 단어장' : `DAY ${w.day}`;
+
+      $('exam-mcq-area').classList.add('hidden');
+      $('exam-ko-area').classList.add('hidden');
+      $('exam-spell-area').classList.add('hidden');
+
+      if (examType === 'mcq') {
+        $('exam-q-prompt').textContent = w.en;
+        const distractors = shuffle(allWords().filter(x => x.id !== w.id)).slice(0, 3);
+        const opts = shuffle([w, ...distractors]);
+        const area = $('exam-mcq-area');
+        area.classList.remove('hidden');
+        area.innerHTML = opts.map((o, i) => `
+          <button data-opt-id="${esc(o.id)}" type="button" class="mcq-opt w-full p-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 text-left text-sm font-bold text-slate-800 transition flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-500 text-[11px] font-black flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+            <span class="break-keep">${esc(o.ko)}</span>
+          </button>`).join('');
+      } else if (examType === 'ko') {
+        $('exam-q-prompt').textContent = w.en;
+        $('exam-ko-area').classList.remove('hidden');
+        $('exam-ko-input').value = '';
+        $('btn-ko-check').classList.remove('hidden');
+        $('exam-ko-judge').classList.add('hidden');
+        $('exam-ko-answer').textContent = w.ko;
+        setTimeout(() => $('exam-ko-input').focus(), 50);
+      } else {
+        $('exam-q-prompt').textContent = w.ko;
+        $('exam-spell-area').classList.remove('hidden');
+        $('exam-spell-input').value = '';
+        $('exam-spell-hint-text').textContent = '';
+        $('exam-spell-feedback').classList.add('hidden');
+        $('btn-spell-submit').classList.remove('hidden');
+        setTimeout(() => $('exam-spell-input').focus(), 50);
+      }
+    }
+
+    function recordExamAnswer(isCorrect) {
+      const w = examQuestions[examIdx];
+      if (isCorrect) examOk++;
+      else { examNo++; examWrongs.push(w); }
+      examIdx++;
+      renderExamQuestion();
+    }
+
+    function finishExam() {
+      stopExamTimer();
+      const total = examQuestions.length;
+      const score = total > 0 ? Math.round((examOk / total) * 100) : 0;
+      const dur = formatTime(Math.floor((Date.now() - examStartMs) / 1000));
+      const now = new Date();
+      const pad = n => String(n).padStart(2, '0');
+      const dateStr = `${now.getFullYear()}.${pad(now.getMonth() + 1)}.${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+      const typeName = examType === 'mcq' ? '객관식' : examType === 'ko' ? '주관식' : '스펠링';
+
+      const rec = {
+        id: 'h_' + Date.now(),
+        date: dateStr,
+        title: examQuestions._title || `${total}단어 시험`,
+        type: typeName,
+        score,
+        correct: examOk,
+        total,
+        duration: dur,
+        wrongs: examWrongs.map(w => ({ id: w.id, day: w.day, en: w.en, ko: w.ko }))
+      };
+      historyList.unshift(rec);
+      saveHistory();
+
+      $('exam-run-view').classList.add('hidden');
+      $('exam-result-view').classList.remove('hidden');
+      $('res-score').textContent = `${score}점`;
+      $('res-meta').textContent = `${examOk} / ${total} 정답 · 소요 시간 ${dur}`;
+
+      const hasWrong = examWrongs.length > 0;
+      $('btn-res-star-wrong').classList.toggle('hidden', !hasWrong);
+      $('btn-res-retry-wrong').classList.toggle('hidden', !hasWrong);
+      $('res-wrong-wrap').classList.toggle('hidden', !hasWrong);
+      if (hasWrong) {
+        $('res-wrong-list').innerHTML = examWrongs.map(w => `
+          <div class="py-2.5 flex items-center justify-between gap-2 text-xs">
+            <span class="font-extrabold text-slate-900">${esc(w.en)}</span>
+            <span class="text-slate-600 text-right break-keep">${esc(w.ko)}</span>
+          </div>`).join('');
+      }
+      renderHistory();
+    }
+
+    function renderHistory() {
+      const cnt = historyList.length;
+      const avg = cnt ? Math.round(historyList.reduce((s, r) => s + r.score, 0) / cnt) : 0;
+      const wordsSum = historyList.reduce((s, r) => s + r.total, 0);
+      const perf = historyList.filter(r => r.score === 100).length;
+      $('stat-total-cnt').textContent = `${cnt}회`;
+      $('stat-avg-score').textContent = `${avg}점`;
+      $('stat-total-words').textContent = wordsSum.toLocaleString();
+      $('stat-perfect-cnt').textContent = `${perf}회`;
+
+      const box = $('history-list');
+      if (cnt === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-bold text-slate-400">저장된 시험 기록이 없습니다.</div>`;
+        return;
+      }
+
+      box.innerHTML = historyList.map(r => {
+        const isOpen = expandedHistId === r.id;
+        const perfectBadge = r.score === 100 ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-black">🏆 PERFECT</span>` : '';
+        const wrongHtml = (r.wrongs && r.wrongs.length > 0)
+          ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold text-rose-600">오답 ${r.wrongs.length}개</span>
+                <div class="flex gap-1.5">
+                  <button data-hstar="${esc(r.id)}" type="button" class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-[11px] font-bold">★ 오답 별표</button>
+                  <button data-hretry="${esc(r.id)}" type="button" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold">오답 재시험</button>
+                </div>
+              </div>
+              <div class="divide-y divide-slate-100 max-h-48 overflow-y-auto">
+                ${r.wrongs.map(w => `<div class="py-1.5 flex justify-between gap-2 text-xs"><span class="font-bold text-slate-800">${esc(w.en)}</span><span class="text-slate-500 text-right">${esc(w.ko)}</span></div>`).join('')}
+              </div>
+            </div>`
+          : `<div class="mt-2 pt-2 border-t border-slate-100 text-[11px] font-bold text-emerald-600">틀린 단어가 없습니다! 완벽해요 👏</div>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-4">
+            <div data-htoggle="${esc(r.id)}" class="cursor-pointer flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-[11px] font-bold text-slate-400">${esc(r.date)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">${esc(r.type)}</span>
+                  ${perfectBadge}
+                </div>
+                <p class="text-sm font-extrabold text-slate-900 mt-1 truncate">${esc(r.title)}</p>
+                <p class="text-xs font-medium text-slate-500 mt-0.5">${r.correct} / ${r.total} 정답 · ${esc(r.duration)}</p>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="text-2xl font-black ${r.score === 100 ? 'text-indigo-600' : 'text-slate-800'}">${r.score}점</span>
+                <button data-hdel="${esc(r.id)}" type="button" class="p-1.5 text-slate-300 hover:text-rose-500 text-xs font-bold" aria-label="기록 삭제">✕</button>
+              </div>
+            </div>
+            ${isOpen ? wrongHtml : ''}
+          </div>`;
+      }).join('');
+    }
+
+    // [탭 4] A4 시험지 출력
+    function initPrintDeck() {
+      printDeck = getWordsByDaySet(selectedDays, printScope === 'star');
+      $('print-scope-all').className = printScope === 'all' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
+      $('print-scope-star').className = printScope === 'star' ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-white' : 'px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600';
+      renderPrintSheets();
+    }
+
+    function buildSheetHtml(items, pageNum, totalPages, isAnswer, title) {
+      const left = items.slice(0, 20);
+      const right = items.slice(20, 40);
+      const renderCol = (arr, offset, isRight) => {
+        let rows = '';
+        for (let i = 0; i < 20; i++) {
+          const w = arr[i];
+          if (!w) {
+            rows += `<tr><td class="sheet-no">${offset + i + 1}</td><td class="sheet-q">&nbsp;</td><td class="sheet-a">&nbsp;</td></tr>`;
+          } else {
+            const showEnAsQ = printMode === 'en' || (printMode === 'mix' && !isRight);
+            const qText = showEnAsQ ? w.en : w.ko;
+            const aText = showEnAsQ ? w.ko : w.en;
+            rows += `<tr><td class="sheet-no">${offset + i + 1}</td><td class="sheet-q">${esc(qText)}</td><td class="sheet-a">${isAnswer ? esc(aText) : ''}</td></tr>`;
+          }
+        }
+        return `<table class="sheet-table"><thead><tr><th>No</th><th>제시어</th><th>${isAnswer ? '정답' : '뜻 / 영단어'}</th></tr></thead><tbody>${rows}</tbody></table>`;
+      };
+      return `
+        <div class="sheet-page">
+          <div class="flex items-end justify-between border-b-2 border-slate-800 pb-2 mb-3">
+            <div>
+              <span class="text-[10px] font-bold text-indigo-600">${isAnswer ? 'ANSWER KEY (답지)' : 'VOCAB TEST (문제지)'} · ${pageNum}/${totalPages}</span>
+              <h3 class="text-base font-black text-slate-900">${esc(title)}</h3>
+            </div>
+            <div class="text-[11px] font-bold text-slate-600">이름: ____________ &nbsp; 점수: _____ / ${items.length}</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 print:grid-cols-2 gap-3">
+            ${renderCol(left, (pageNum - 1) * 40, false)}
+            ${renderCol(right, (pageNum - 1) * 40 + 20, true)}
+          </div>
+        </div>`;
+    }
+
+    function renderPrintSheets() {
+      const box = $('print-preview-area');
+      if (printDeck.length === 0) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-bold text-slate-400">출력할 단어가 없습니다.</div>`;
+        return;
+      }
+      const title = `보카마스터 · ${formatDaySetLabel(selectedDays)}${printScope === 'star' ? ' (★별표)' : ''}`;
+      const chunks = [];
+      for (let i = 0; i < printDeck.length; i += 40) chunks.push(printDeck.slice(i, i + 40));
+      let html = chunks.map((c, i) => buildSheetHtml(c, i + 1, chunks.length, false, title)).join('');
+      if ($('print-with-ans').checked) {
+        html += chunks.map((c, i) => buildSheetHtml(c, i + 1, chunks.length, true, title)).join('');
+      }
+      box.innerHTML = html;
+    }
+
+    // 셀렉트 옵션 채우기 (DAY 1~30)
+    function fillRangeSelects() {
+      const opts = Array.from({ length: 30 }, (_, i) => `<option value="${i + 1}">DAY ${i + 1}</option>`).join('');
+      ['top-range-start', 'top-range-end', 'exam-range-start', 'exam-range-end'].forEach(id => {
+        $(id).innerHTML = opts;
+      });
+      $('top-range-end').value = '3';
+      $('exam-range-end').value = '3';
+    }
+
+    // 모든 이벤트 바인딩
+    function bindEvents() {
+      // 하단 4개 탭
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // 상단 DAY 이전/다음
+      $('btn-prev-day').addEventListener('click', () => {
+        const nums = [...selectedDays].filter(x => typeof x === 'number').sort((a, b) => a - b);
+        const cur = nums.length ? nums[0] : 1;
+        selectedDays = new Set([cur > 1 ? cur - 1 : 30]);
+        updateHeaderBar();
+      });
+      $('btn-next-day').addEventListener('click', () => {
+        const nums = [...selectedDays].filter(x => typeof x === 'number').sort((a, b) => a - b);
+        const cur = nums.length ? nums[0] : 1;
+        selectedDays = new Set([cur < 30 ? cur + 1 : 1]);
+        updateHeaderBar();
+      });
+
+      // 범위 모달 열기/닫기
+      const openRange = () => {
+        renderDayGrid('top-day-grid', selectedDays);
+        $('modal-range').classList.remove('hidden');
+      };
+      $('btn-day-label').addEventListener('click', openRange);
+      $('btn-open-range').addEventListener('click', openRange);
+      $('btn-close-range').addEventListener('click', () => $('modal-range').classList.add('hidden'));
+      $('btn-apply-range').addEventListener('click', () => {
+        if (selectedDays.size === 0) selectedDays.add(1);
+        $('modal-range').classList.add('hidden');
+        updateHeaderBar();
+      });
+      $('top-day-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-gday]');
+        if (!btn) return;
+        const d = parseInt(btn.dataset.gday, 10);
+        if (selectedDays.has(d)) selectedDays.delete(d); else selectedDays.add(d);
+        renderDayGrid('top-day-grid', selectedDays);
+      });
+      $('top-sel-all').addEventListener('click', () => {
+        for (let d = 1; d <= 30; d++) selectedDays.add(d);
+        renderDayGrid('top-day-grid', selectedDays);
+      });
+      $('top-sel-clear').addEventListener('click', () => {
+        selectedDays.clear();
+        renderDayGrid('top-day-grid', selectedDays);
+      });
+      $('top-sel-custom').addEventListener('click', () => {
+        if (selectedDays.has('custom')) selectedDays.delete('custom'); else selectedDays.add('custom');
+        toast(selectedDays.has('custom') ? '내 단어장 포함됨' : '내 단어장 제외됨');
+      });
+      $('top-range-apply').addEventListener('click', () => {
+        const a = parseInt($('top-range-start').value, 10);
+        const b = parseInt($('top-range-end').value, 10);
+        const [s, e] = a <= b ? [a, b] : [b, a];
+        selectedDays.clear();
+        for (let d = s; d <= e; d++) selectedDays.add(d);
+        renderDayGrid('top-day-grid', selectedDays);
+      });
+
+      // [탭 1] 단어장 이벤트
+      $('filter-all').addEventListener('click', () => { listFilter = 'all'; renderWordList(); });
+      $('filter-star').addEventListener('click', () => { listFilter = 'star'; renderWordList(); });
+      $('search-input').addEventListener('input', e => { listSearch = e.target.value; renderWordList(); });
+      $('btn-shuffle-list').addEventListener('click', () => {
+        const cur = getWordsByDaySet(selectedDays, listFilter === 'star');
+        listOrderIds = shuffle(cur).map(w => w.id);
+        renderWordList();
+        toast('단어 순서를 섞었습니다!');
+      });
+      $('btn-hide-ko').addEventListener('click', () => { hideKo = !hideKo; renderWordList(); });
+      $('btn-hide-en').addEventListener('click', () => { hideEn = !hideEn; renderWordList(); });
+      $('word-list-container').addEventListener('click', e => {
+        const starBtn = e.target.closest('.star-btn');
+        if (starBtn) {
+          const id = starBtn.dataset.starId;
+          if (starSet.has(id)) starSet.delete(id); else starSet.add(id);
+          saveStars();
+          renderWordList();
+          return;
+        }
+        const tap = e.target.closest('.reveal-tap');
+        if (tap && (hideKo || hideEn)) {
+          tap.querySelector('.en-text')?.classList.toggle('masked');
+          tap.querySelector('.ko-text')?.classList.toggle('masked');
+        }
+      });
+
+      // [탭 2] 빠른 회독 이벤트
+      $('study-scope-all').addEventListener('click', () => { studyScope = 'all'; initStudyDeck(); });
+      $('study-scope-star').addEventListener('click', () => { studyScope = 'star'; initStudyDeck(); });
+      $('btn-study-shuffle').addEventListener('click', () => {
+        studyDeck = shuffle(studyDeck);
+        studyIdx = 0; studyWrong = []; studyRevealed = false;
+        renderStudyCard();
+        toast('회독 순서를 섞었습니다!');
+      });
+      $('study-card').addEventListener('click', () => {
+        studyRevealed = !studyRevealed;
+        renderStudyCard();
+      });
+      $('btn-study-no').addEventListener('click', () => {
+        const w = studyDeck[studyIdx];
+        if (w) {
+          studyWrong.push(w);
+          if (!starSet.has(w.id)) { starSet.add(w.id); saveStars(); }
+        }
+        studyIdx++; studyRevealed = false;
+        renderStudyCard();
+      });
+      $('btn-study-yes').addEventListener('click', () => {
+        studyIdx++; studyRevealed = false;
+        renderStudyCard();
+      });
+      $('btn-study-retry-wrong').addEventListener('click', () => initStudyDeck(shuffle(studyWrong)));
+      $('btn-study-restart').addEventListener('click', () => initStudyDeck());
+
+      // [탭 3] 시험 모드 이벤트
+      $('exam-sub-setup').addEventListener('click', () => switchExamSub('setup'));
+      $('exam-sub-history').addEventListener('click', () => switchExamSub('history'));
+      $('exam-day-grid').addEventListener('click', e => {
+        const btn = e.target.closest('[data-gday]');
+        if (!btn) return;
+        const d = parseInt(btn.dataset.gday, 10);
+        if (examDays.has(d)) examDays.delete(d); else examDays.add(d);
+        updateExamSetupUI();
+      });
+      $('exam-sync-top').addEventListener('click', () => { examDays = new Set(selectedDays); updateExamSetupUI(); toast('상단 선택 범위를 불러왔습니다.'); });
+      $('exam-sel-all').addEventListener('click', () => { for (let d = 1; d <= 30; d++) examDays.add(d); updateExamSetupUI(); });
+      $('exam-sel-clear').addEventListener('click', () => { examDays.clear(); updateExamSetupUI(); });
+      $('exam-sel-custom').addEventListener('click', () => {
+        if (examDays.has('custom')) examDays.delete('custom'); else examDays.add('custom');
+        updateExamSetupUI();
+      });
+      $('exam-range-apply').addEventListener('click', () => {
+        const a = parseInt($('exam-range-start').value, 10);
+        const b = parseInt($('exam-range-end').value, 10);
+        const [s, e] = a <= b ? [a, b] : [b, a];
+        examDays.clear();
+        for (let d = s; d <= e; d++) examDays.add(d);
+        updateExamSetupUI();
+      });
+      $('exam-star-only').addEventListener('change', updateExamSetupUI);
+
+      document.querySelectorAll('.exam-type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          examType = btn.dataset.etype;
+          document.querySelectorAll('.exam-type-btn').forEach(b => {
+            const on = b.dataset.etype === examType;
+            b.className = on
+              ? 'exam-type-btn py-2.5 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-extrabold'
+              : 'exam-type-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold';
+          });
+        });
+      });
+
+      document.querySelectorAll('.exam-cnt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          examCount = parseInt(btn.dataset.ecount, 10);
+          document.querySelectorAll('.exam-cnt-btn').forEach(b => {
+            const on = parseInt(b.dataset.ecount, 10) === examCount;
+            b.className = on
+              ? 'exam-cnt-btn py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-extrabold'
+              : 'exam-cnt-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold';
+          });
+        });
+      });
+
+      $('btn-start-exam').addEventListener('click', () => startExam());
+      $('btn-quit-exam').addEventListener('click', () => switchExamSub('setup'));
+
+      // 객관식 선택
+      $('exam-mcq-area').addEventListener('click', e => {
+        if (examLocked) return;
+        const btn = e.target.closest('.mcq-opt');
+        if (!btn) return;
+        examLocked = true;
+        const w = examQuestions[examIdx];
+        const ok = btn.dataset.optId === w.id;
+        btn.classList.add(ok ? 'bg-emerald-50' : 'bg-rose-50', ok ? 'border-emerald-500' : 'border-rose-500');
+        if (!ok) {
+          const rightBtn = $('exam-mcq-area').querySelector(`[data-opt-id="${CSS.escape(w.id)}"]`);
+          rightBtn?.classList.add('bg-emerald-50', 'border-emerald-500');
+        }
+        setTimeout(() => recordExamAnswer(ok), 420);
+      });
+
+      // 주관식 뜻 쓰기
+      $('btn-ko-check').addEventListener('click', () => {
+        $('btn-ko-check').classList.add('hidden');
+        $('exam-ko-judge').classList.remove('hidden');
+      });
+      $('exam-ko-input').addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !$('btn-ko-check').classList.contains('hidden')) $('btn-ko-check').click();
+      });
+      $('btn-ko-wrong').addEventListener('click', () => recordExamAnswer(false));
+      $('btn-ko-right').addEventListener('click', () => recordExamAnswer(true));
+
+      // 스펠링
+      $('btn-spell-hint').addEventListener('click', () => {
+        const w = examQuestions[examIdx];
+        if (!w) return;
+        $('exam-spell-hint-text').textContent = `힌트: ${w.en[0]}___ (${w.en.length}글자)`;
+      });
+      const submitSpell = () => {
+        if (examLocked) return;
+        examLocked = true;
+        const w = examQuestions[examIdx];
+        const val = $('exam-spell-input').value.trim().toLowerCase();
+        const ans = w.en.replace(/\s*\(\d+\)\s*$/, '').trim().toLowerCase();
+        const ok = val === ans || val === w.en.trim().toLowerCase();
+        const fb = $('exam-spell-feedback');
+        fb.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-rose-50', 'text-rose-700');
+        fb.classList.add(ok ? 'bg-emerald-50' : 'bg-rose-50', ok ? 'text-emerald-700' : 'text-rose-700');
+        fb.textContent = ok ? `정답! (${w.en})` : `오답! 정답: ${w.en}`;
+        $('btn-spell-submit').classList.add('hidden');
+        setTimeout(() => recordExamAnswer(ok), 750);
+      };
+      $('btn-spell-submit').addEventListener('click', submitSpell);
+      $('exam-spell-input').addEventListener('keydown', e => { if (e.key === 'Enter') submitSpell(); });
+
+      // 결과 리포트 버튼
+      $('btn-res-star-wrong').addEventListener('click', () => {
+        examWrongs.forEach(w => starSet.add(w.id));
+        saveStars();
+        toast(`오답 ${examWrongs.length}개를 별표에 추가했습니다.`);
+      });
+      $('btn-res-retry-wrong').addEventListener('click', () => startExam(examWrongs, '오답 재시험'));
+      $('btn-res-new').addEventListener('click', () => switchExamSub('setup'));
+
+      // 시험 기록 이벤트 위임
+      $('history-list').addEventListener('click', e => {
+        const delBtn = e.target.closest('[data-hdel]');
+        if (delBtn) {
+          e.stopPropagation();
+          pendingDelHistId = delBtn.dataset.hdel;
+          $('modal-confirm').classList.remove('hidden');
+          return;
+        }
+        const starBtn = e.target.closest('[data-hstar]');
+        if (starBtn) {
+          e.stopPropagation();
+          const rec = historyList.find(r => r.id === starBtn.dataset.hstar);
+          if (rec && rec.wrongs) {
+            rec.wrongs.forEach(w => starSet.add(w.id));
+            saveStars();
+            toast(`오답 ${rec.wrongs.length}개를 별표에 추가했습니다.`);
+          }
+          return;
+        }
+        const retryBtn = e.target.closest('[data-hretry]');
+        if (retryBtn) {
+          e.stopPropagation();
+          const rec = historyList.find(r => r.id === retryBtn.dataset.hretry);
+          if (rec && rec.wrongs && rec.wrongs.length) startExam(rec.wrongs, `${rec.title} 오답 재시험`);
+          return;
+        }
+        const tog = e.target.closest('[data-htoggle]');
+        if (tog) {
+          const id = tog.dataset.htoggle;
+          expandedHistId = expandedHistId === id ? null : id;
+          renderHistory();
+        }
+      });
+
+      // 기록 삭제 모달
+      $('btn-confirm-no').addEventListener('click', () => { pendingDelHistId = null; $('modal-confirm').classList.add('hidden'); });
+      $('btn-confirm-yes').addEventListener('click', () => {
+        if (pendingDelHistId) {
+          historyList = historyList.filter(r => r.id !== pendingDelHistId);
+          saveHistory();
+          renderHistory();
+          toast('시험 기록을 삭제했습니다.');
+        }
+        pendingDelHistId = null;
+        $('modal-confirm').classList.add('hidden');
+      });
+
+      // [탭 4] 시험지 출력 이벤트
+      $('print-scope-all').addEventListener('click', () => { printScope = 'all'; initPrintDeck(); });
+      $('print-scope-star').addEventListener('click', () => { printScope = 'star'; initPrintDeck(); });
+      $('btn-print-shuffle').addEventListener('click', () => { printDeck = shuffle(printDeck); renderPrintSheets(); toast('시험지 순서를 섞었습니다!'); });
+      document.querySelectorAll('.print-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          printMode = btn.dataset.pmode;
+          document.querySelectorAll('.print-mode-btn').forEach(b => {
+            const on = b.dataset.pmode === printMode;
+            b.className = on
+              ? 'print-mode-btn py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-extrabold'
+              : 'print-mode-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-extrabold';
+          });
+          renderPrintSheets();
+        });
+      });
+      $('print-with-ans').addEventListener('change', renderPrintSheets);
+      $('btn-do-print').addEventListener('click', () => window.print());
+
+      // + 단어 추가 & 백업 모달
+      $('btn-open-add').addEventListener('click', () => $('modal-add').classList.remove('hidden'));
+      $('btn-close-add').addEventListener('click', () => $('modal-add').classList.add('hidden'));
+      $('btn-save-bulk').addEventListener('click', () => {
+        const lines = $('input-bulk-words').value.split('\n');
+        let added = 0;
+        for (const line of lines) {
+          const t = line.trim();
+          if (!t) continue;
+          const parts = t.includes('/') ? t.split('/') : t.split('\t');
+          if (parts.length >= 2) {
+            const en = parts[0].trim();
+            const ko = parts.slice(1).join('/').trim();
+            if (en && ko) {
+              customWords.push({ id: `c_${Date.now()}_${added}`, day: 'custom', en, ko });
+              added++;
+            }
+          }
+        }
+        if (added === 0) { toast('형식을 확인해 주세요 (예: apple / 사과)'); return; }
+        saveCustom();
+        $('input-bulk-words').value = '';
+        $('modal-add').classList.add('hidden');
+        selectedDays.add('custom');
+        updateHeaderBar();
+        toast(`내 단어장에 ${added}개 단어를 추가했습니다!`);
+      });
+
+      $('btn-export-json').addEventListener('click', () => {
+        try {
+          const payload = { stars: [...starSet], custom: customWords, history: historyList };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `vocamaster_backup_${new Date().toISOString().slice(0, 10)}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          toast('백업 파일을 저장했습니다.');
+        } catch (_) { toast('백업 저장에 실패했습니다.'); }
+      });
+
+      $('input-import-json').addEventListener('change', e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(reader.result);
+            if (Array.isArray(data.stars)) { starSet = new Set(data.stars); saveStars(); }
+            if (Array.isArray(data.custom)) { customWords = data.custom; saveCustom(); }
+            if (Array.isArray(data.history)) { historyList = data.history; saveHistory(); }
+            updateHeaderBar();
+            renderHistory();
+            toast('백업 데이터를 복원했습니다!');
+          } catch (_) { toast('올바른 백업 파일이 아닙니다.'); }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      // 안전한 PWA 설치 프롬프트 리스너
+      try {
+        window.addEventListener('beforeinstallprompt', e => {
+          e.preventDefault();
+          deferredPrompt = e;
+          $('btn-pwa-install')?.classList.remove('hidden');
+        });
+        $('btn-pwa-install')?.addEventListener('click', async () => {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+          deferredPrompt = null;
+          $('btn-pwa-install')?.classList.add('hidden');
+        });
+      } catch (_) {}
+    }
+
+    // 앱 초기화 실행
+    try {
+      fillRangeSelects();
+      loadDB();
+      bindEvents();
+      updateHeaderBar();
+      updateExamSetupUI();
+      renderHistory();
+    } catch (err) {
+      console.error('Init error:', err);
+    }
+  });
+  </script>
+</body>
+</html>
+```
