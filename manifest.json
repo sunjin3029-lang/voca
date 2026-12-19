@@ -1,0 +1,21 @@
+{
+  "name": "보카마스터 - 워드마스터 고등 Basic",
+  "short_name": "보카마스터",
+  "start_url": "/voca/",
+  "scope": "/voca/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
