@@ -1,22 +1,17 @@
 {
   "name": "보카마스터",
   "short_name": "보카마스터",
-  "start_url": "./",
+  "start_url": "/voca/",
+  "scope": "/voca/",
   "display": "standalone",
   "background_color": "#f8fafc",
   "theme_color": "#4f46e5",
   "icons": [
     {
       "src": "1797740630680.png",
-      "sizes": "192x192",
+      "sizes": "2048x2048",
       "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "1797740630680.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
