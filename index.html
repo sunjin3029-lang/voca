@@ -1741,20 +1741,10 @@ affect|영향을 미치다
       'inferior','fade','emerge','grief','slight','carry out'
     ]);
 
-    const DEFAULT_HISTORY = [{
-      id: 'init-perfect-120',
-      date: '2026.12.19 15:42',
-      dateKey: '2026-12-19',
-      title: '120단어 시험',
-      type: '종합',
-      score: 100,
-      correct: 120,
-      total: 120,
-      duration: '08:39',
-      days: [],
-      isRetry: false,
-      wrongs: []
-    }];
+    const INIT_DAY1_STARS = new Set();
+
+    const DEFAULT_HISTORY = [];
+
 
     // 앱 전역 상태
     let baseWords = [];
