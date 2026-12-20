@@ -9,15 +9,13 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="보카마스터" />
   
-  <!-- 아이콘 경로를 icon.png로 변경 -->
+  <!-- 아이콘 경로 -->
   <link rel="icon" type="image/png" href="1797740630680.png" />
   <link rel="apple-touch-icon" href="1797740630680.png" />
   <link rel="manifest" href="manifest.json" />
   
   <title>보카마스터 - 워드마스터 고등 Basic (2023)</title>
 
-
-  
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -82,7 +80,6 @@
     <div class="max-w-3xl mx-auto px-4 h-14 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
         <img src="1797740630680.png" alt="로고" class="w-9 h-9 rounded-xl object-cover shadow-sm shrink-0" />
-
         <div class="min-w-0">
           <h1 class="text-base font-extrabold text-slate-900 leading-tight truncate">보카마스터</h1>
           <p id="header-sub" class="text-[11px] font-medium text-slate-500 truncate">워드마스터 고등 Basic (2023) · 1,200단어</p>
@@ -112,6 +109,19 @@
 
   <!-- 메인 컨테이너 -->
   <main class="max-w-3xl mx-auto px-4 pt-4">
+
+    <!-- 망각곡선 오늘의 복습 배너 -->
+    <div id="review-banner" class="no-print hidden mb-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-3.5 shadow-sm">
+      <div class="flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <p id="review-banner-title" class="text-xs font-extrabold text-amber-900">🔥 오늘 복습할 DAY가 있어요</p>
+          <p id="review-banner-sub" class="text-[11px] font-semibold text-amber-700 mt-0.5 truncate"></p>
+        </div>
+        <button id="btn-start-due-review" type="button" class="shrink-0 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs font-extrabold shadow-sm transition">
+          복습 시험
+        </button>
+      </div>
+    </div>
 
     <!-- [탭 1] 단어장 -->
     <section id="tab-list" class="no-print space-y-3">
@@ -295,6 +305,7 @@
           <span class="inline-block px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-extrabold">시험 결과 리포트</span>
           <div id="res-score" class="text-5xl font-black text-slate-900">100점</div>
           <p id="res-meta" class="text-sm font-medium text-slate-500">40 / 40 정답 · 소요 시간 00:00</p>
+          <div id="res-review-msg" class="hidden inline-block px-3 py-1.5 rounded-xl text-xs font-extrabold"></div>
           <div class="flex flex-wrap gap-2 justify-center pt-2">
             <button id="btn-res-star-wrong" type="button" class="hidden px-4 py-2.5 rounded-xl bg-amber-500 text-white text-xs font-extrabold">★ 오답 일괄 별표 추가</button>
             <button id="btn-res-retry-wrong" type="button" class="hidden px-4 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">오답만 재시험</button>
@@ -308,7 +319,7 @@
         </div>
       </div>
 
-      <!-- 시험 기록 -->
+      <!-- 시험 기록 + 망각곡선 복습 현황 -->
       <div id="exam-history-view" class="hidden space-y-3">
         <div class="grid grid-cols-4 gap-2">
           <div class="bg-white p-2.5 rounded-2xl border border-slate-200 text-center">
@@ -327,6 +338,20 @@
             <p class="text-[10px] font-bold text-slate-400">100점</p>
             <p id="stat-perfect-cnt" class="text-base font-black text-amber-500">0회</p>
           </div>
+        </div>
+
+        <!-- 망각곡선 복습 현황 카드 -->
+        <div id="review-status-card" class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-xs font-extrabold text-slate-800">🧠 망각곡선 복습 현황</h3>
+            <span class="text-[10px] font-bold text-slate-400">85%↑ 통과 · 1→3→7→14→30일</span>
+          </div>
+          <div id="review-status-list" class="space-y-1.5"></div>
+        </div>
+
+        <div class="flex items-center justify-between px-1 pt-1">
+          <span class="text-[11px] font-extrabold text-slate-500">시험 기록</span>
+          <span class="text-[10px] font-bold text-slate-400">🔒 망각곡선 연동 · 삭제 불가</span>
         </div>
         <div id="history-list" class="space-y-2.5"></div>
       </div>
@@ -443,17 +468,6 @@
           <p><strong class="text-slate-800">Android (크롬):</strong> 우측 상단 <span class="font-bold text-indigo-600">⋮ → 홈 화면에 추가</span></p>
           <p><strong class="text-slate-800">iOS (사파리):</strong> 하단 <span class="font-bold text-indigo-600">공유(□↑) → 홈 화면에 추가</span></p>
         </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 기록 삭제 확인 모달 -->
-  <div id="modal-confirm" class="no-print hidden fixed inset-0 z-50 bg-slate-900/50 flex items-center justify-center p-4">
-    <div class="bg-white w-full max-w-xs rounded-2xl p-5 space-y-4 text-center">
-      <p id="confirm-msg" class="text-sm font-bold text-slate-800">이 시험 기록을 삭제할까요?</p>
-      <div class="grid grid-cols-2 gap-2">
-        <button id="btn-confirm-no" type="button" class="py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">취소</button>
-        <button id="btn-confirm-yes" type="button" class="py-2.5 rounded-xl bg-rose-600 text-white text-xs font-extrabold">삭제</button>
       </div>
     </div>
   </div>
@@ -1695,10 +1709,14 @@ counsel|조언, 상담, 조언하다, 상담하다
 affect|영향을 미치다
   </script>
 
-  <script>
+    <script>
   document.addEventListener('DOMContentLoaded', () => {
     const $ = id => document.getElementById(id);
     const esc = s => String(s).replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+
+    // 망각곡선 설정 (85% 이상 통과 시 1 -> 3 -> 7 -> 14 -> 30일)
+    const REVIEW_INTERVALS = [1, 3, 7, 14, 30];
+    const PASS_SCORE = 85;
 
     // 안전한 스토리지 헬퍼 (메모리 폴백 포함)
     const memStore = {};
@@ -1726,12 +1744,15 @@ affect|영향을 미치다
     const DEFAULT_HISTORY = [{
       id: 'init-perfect-120',
       date: '2026.12.19 15:42',
+      dateKey: '2026-12-19',
       title: '120단어 시험',
       type: '종합',
       score: 100,
       correct: 120,
       total: 120,
       duration: '08:39',
+      days: [],
+      isRetry: false,
       wrongs: []
     }];
 
@@ -1742,8 +1763,8 @@ affect|영향을 미치다
     let historyList = [];
 
     let activeTab = 'list';
-    let selectedDays = new Set([1]); // 1..30, 'custom'
-    let listFilter = 'all'; // 'all' | 'star'
+    let selectedDays = new Set([1]);
+    let listFilter = 'all';
     let listSearch = '';
     let hideKo = false, hideEn = false;
     let listOrderIds = null;
@@ -1758,8 +1779,8 @@ affect|영향을 미치다
     // 시험 상태
     let examSubTab = 'setup';
     let examDays = new Set([1]);
-    let examType = 'mcq'; // 'mcq' | 'ko' | 'spell'
-    let examCount = 40;   // 10 | 20 | 40 | 0(전체)
+    let examType = 'mcq';
+    let examCount = 40;
     let examQuestions = [];
     let examIdx = 0;
     let examOk = 0, examNo = 0;
@@ -1768,15 +1789,40 @@ affect|영향을 미치다
     let examStartMs = 0;
     let examLocked = false;
     let expandedHistId = null;
-    let pendingDelHistId = null;
 
     // 인쇄 상태
     let printScope = 'all';
-    let printMode = 'en'; // 'en' | 'ko' | 'mix'
+    let printMode = 'en';
     let printDeck = [];
 
     // PWA 설치 프롬프트
     let deferredPrompt = null;
+
+    // 날짜 유틸 (로컬 시간 기준)
+    function toDateKey(d = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+    function parseDateKey(key) {
+      const [y, m, d] = String(key).split('-').map(Number);
+      return new Date(y || 2026, (m || 1) - 1, d || 1);
+    }
+    function addDays(key, days) {
+      const dt = parseDateKey(key);
+      dt.setDate(dt.getDate() + days);
+      return toDateKey(dt);
+    }
+    function diffDays(fromKey, toKey) {
+      return Math.round((parseDateKey(toKey) - parseDateKey(fromKey)) / 86400000);
+    }
+    function getRecDateKey(rec) {
+      if (rec.dateKey && /^\d{4}-\d{2}-\d{2}$/.test(rec.dateKey)) return rec.dateKey;
+      if (typeof rec.date === 'string' && rec.date.length >= 10) {
+        const m = rec.date.slice(0, 10).replace(/\./g, '-');
+        if (/^\d{4}-\d{2}-\d{2}$/.test(m)) return m;
+      }
+      return toDateKey();
+    }
 
     // 토스트
     let toastTimer = null;
@@ -1882,6 +1928,114 @@ affect|영향을 미치다
       }
       if (hasCustom) parts.push('내 단어장');
       return parts.join(' + ');
+    }
+
+    // 망각곡선 복습 스케줄 계산 (시험 기록 기반)
+    function computeReviewMap() {
+      const map = new Map();
+      const todayKey = toDateKey();
+      const chronological = historyList.slice().reverse();
+
+      for (const rec of chronological) {
+        if (rec.isRetry) continue;
+        const days = Array.isArray(rec.days) ? rec.days.filter(d => typeof d === 'number') : [];
+        if (days.length === 0) continue;
+
+        const dKey = getRecDateKey(rec);
+        const passed = rec.score >= PASS_SCORE;
+
+        for (const day of days) {
+          const prev = map.get(day);
+          let stage = 0;
+          let lastPassDate = prev ? prev.lastPassDate : null;
+
+          if (passed) {
+            if (!prev || !prev.passed) {
+              stage = 0;
+            } else if (dKey > prev.lastPassDate) {
+              stage = Math.min(prev.stage + 1, REVIEW_INTERVALS.length - 1);
+            } else {
+              stage = prev.stage;
+            }
+            lastPassDate = dKey;
+          } else {
+            stage = 0;
+          }
+
+          const interval = REVIEW_INTERVALS[stage];
+          const nextDate = addDays(dKey, interval);
+          map.set(day, {
+            day,
+            stage,
+            interval,
+            lastDate: dKey,
+            lastPassDate,
+            nextDate,
+            lastScore: rec.score,
+            passed,
+            overdueDays: diffDays(nextDate, todayKey)
+          });
+        }
+      }
+      return map;
+    }
+
+    // 상단 복습 배너 & 시험 기록 내 망각곡선 현황 렌더링
+    function renderReviewUI() {
+      const map = computeReviewMap();
+      const items = [...map.values()];
+      const dueList = items
+        .filter(x => x.overdueDays >= 0)
+        .sort((a, b) => b.overdueDays - a.overdueDays || a.day - b.day);
+
+      // 1. 상단 배너
+      const banner = $('review-banner');
+      if (banner) {
+        if (dueList.length === 0) {
+          banner.classList.add('hidden');
+        } else {
+          banner.classList.remove('hidden');
+          $('review-banner-title').textContent = `🔥 오늘 복습할 DAY (${dueList.length}개)`;
+          $('review-banner-sub').textContent = dueList
+            .map(x => `D${x.day}(${x.passed ? `${x.interval}일차` : '리셋·1일차'}${x.overdueDays > 0 ? `·+${x.overdueDays}일` : ''})`)
+            .join(', ');
+        }
+      }
+
+      // 2. 시험 기록 탭 내 망각곡선 현황 카드
+      const listEl = $('review-status-list');
+      if (!listEl) return;
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] font-medium text-slate-400 py-1">아직 망각곡선에 기록된 DAY가 없습니다. 시험을 치면 자동으로 복습 일정이 계산됩니다.</p>`;
+        return;
+      }
+
+      const sorted = items.sort((a, b) => b.overdueDays - a.overdueDays || a.day - b.day);
+      listEl.innerHTML = sorted.map(x => {
+        const isDue = x.overdueDays >= 0;
+        const dBadge = x.overdueDays > 0
+          ? `<span class="px-2 py-0.5 rounded-md bg-rose-100 text-rose-700 text-[10px] font-extrabold">D+${x.overdueDays} 지남</span>`
+          : x.overdueDays === 0
+            ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-[10px] font-extrabold">오늘 복습</span>`
+            : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[10px] font-bold">D${x.overdueDays} (${x.nextDate.slice(5)})</span>`;
+
+        const stageLabel = x.passed
+          ? `<span class="text-[10px] font-bold text-indigo-600">${x.interval}일 주기</span>`
+          : `<span class="text-[10px] font-bold text-rose-600">85% 미만 · 1일 리셋</span>`;
+
+        return `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl border ${isDue ? 'bg-amber-50/50 border-amber-200' : 'bg-slate-50/70 border-slate-100'}">
+            <div class="flex items-center gap-2 min-w-0 flex-wrap">
+              <span class="text-xs font-black text-slate-900">DAY ${x.day}</span>
+              ${stageLabel}
+              <span class="text-[10px] font-semibold text-slate-400">최근 ${x.lastScore}점</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${dBadge}
+              <button data-rday="${x.day}" type="button" class="px-2 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold">시험</button>
+            </div>
+          </div>`;
+      }).join('');
     }
 
     // 상단 바 업데이트
@@ -2055,7 +2209,7 @@ affect|영향을 미치다
       return `${m}:${s}`;
     }
 
-    function startExam(customPool = null, customTitle = null) {
+    function startExam(customPool = null, customTitle = null, isRetry = false) {
       const onlyStar = $('exam-star-only').checked;
       let pool = customPool ? customPool.slice() : getWordsByDaySet(examDays, onlyStar);
       if (pool.length === 0) { toast('출제할 단어가 없습니다.'); return; }
@@ -2071,6 +2225,8 @@ affect|영향을 미치다
       examLocked = false;
       examStartMs = Date.now();
       examQuestions._title = customTitle || `${formatDaySetLabel(examDays)}${onlyStar ? ' (★)' : ''}`;
+      examQuestions._isRetry = Boolean(isRetry);
+      examQuestions._days = [...new Set(pool.map(w => w.day).filter(d => typeof d === 'number'))].sort((a, b) => a - b);
 
       $('exam-setup-view').classList.add('hidden');
       $('exam-history-view').classList.add('hidden');
@@ -2150,12 +2306,15 @@ affect|영향을 미치다
       const rec = {
         id: 'h_' + Date.now(),
         date: dateStr,
+        dateKey: toDateKey(now),
         title: examQuestions._title || `${total}단어 시험`,
         type: typeName,
         score,
         correct: examOk,
         total,
         duration: dur,
+        days: examQuestions._days || [],
+        isRetry: Boolean(examQuestions._isRetry),
         wrongs: examWrongs.map(w => ({ id: w.id, day: w.day, en: w.en, ko: w.ko }))
       };
       historyList.unshift(rec);
@@ -2165,6 +2324,22 @@ affect|영향을 미치다
       $('exam-result-view').classList.remove('hidden');
       $('res-score').textContent = `${score}점`;
       $('res-meta').textContent = `${examOk} / ${total} 정답 · 소요 시간 ${dur}`;
+
+      // 망각곡선 반영 안내
+      const msgEl = $('res-review-msg');
+      if (msgEl) {
+        msgEl.classList.remove('hidden', 'bg-emerald-50', 'text-emerald-700', 'bg-rose-50', 'text-rose-700', 'bg-slate-100', 'text-slate-600');
+        if (rec.isRetry || rec.days.length === 0) {
+          msgEl.classList.add('bg-slate-100', 'text-slate-600');
+          msgEl.textContent = 'ℹ️ 오답 재시험·내 단어장은 망각곡선 주기를 변경하지 않습니다.';
+        } else if (score >= PASS_SCORE) {
+          msgEl.classList.add('bg-emerald-50', 'text-emerald-700');
+          msgEl.textContent = `✅ ${PASS_SCORE}% 이상 통과! 망각곡선 복습 일정이 갱신되었습니다.`;
+        } else {
+          msgEl.classList.add('bg-rose-50', 'text-rose-700');
+          msgEl.textContent = `🔁 ${PASS_SCORE}% 미만 · 내일(1일차) 다시 복습하도록 리셋되었습니다.`;
+        }
+      }
 
       const hasWrong = examWrongs.length > 0;
       $('btn-res-star-wrong').classList.toggle('hidden', !hasWrong);
@@ -2190,6 +2365,8 @@ affect|영향을 미치다
       $('stat-total-words').textContent = wordsSum.toLocaleString();
       $('stat-perfect-cnt').textContent = `${perf}회`;
 
+      renderReviewUI();
+
       const box = $('history-list');
       if (cnt === 0) {
         box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-xs font-bold text-slate-400">저장된 시험 기록이 없습니다.</div>`;
@@ -2199,6 +2376,11 @@ affect|영향을 미치다
       box.innerHTML = historyList.map(r => {
         const isOpen = expandedHistId === r.id;
         const perfectBadge = r.score === 100 ? `<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 text-[10px] font-black">🏆 PERFECT</span>` : '';
+        const passBadge = (!r.isRetry && Array.isArray(r.days) && r.days.length > 0)
+          ? (r.score >= PASS_SCORE
+              ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">통과</span>`
+              : `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 text-[10px] font-bold">재복습</span>`)
+          : '';
         const wrongHtml = (r.wrongs && r.wrongs.length > 0)
           ? `<div class="mt-3 pt-3 border-t border-slate-100 space-y-2">
               <div class="flex items-center justify-between">
@@ -2221,14 +2403,14 @@ affect|영향을 미치다
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-[11px] font-bold text-slate-400">${esc(r.date)}</span>
                   <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold">${esc(r.type)}</span>
+                  ${passBadge}
                   ${perfectBadge}
                 </div>
                 <p class="text-sm font-extrabold text-slate-900 mt-1 truncate">${esc(r.title)}</p>
                 <p class="text-xs font-medium text-slate-500 mt-0.5">${r.correct} / ${r.total} 정답 · ${esc(r.duration)}</p>
               </div>
               <div class="flex items-center gap-2 shrink-0">
-                <span class="text-2xl font-black ${r.score === 100 ? 'text-indigo-600' : 'text-slate-800'}">${r.score}점</span>
-                <button data-hdel="${esc(r.id)}" type="button" class="p-1.5 text-slate-300 hover:text-rose-500 text-xs font-bold" aria-label="기록 삭제">✕</button>
+                <span class="text-2xl font-black ${r.score === 100 ? 'text-indigo-600' : r.score >= PASS_SCORE ? 'text-slate-800' : 'text-rose-600'}">${r.score}점</span>
               </div>
             </div>
             ${isOpen ? wrongHtml : ''}
@@ -2306,6 +2488,31 @@ affect|영향을 미치다
 
     // 모든 이벤트 바인딩
     function bindEvents() {
+      // 망각곡선 상단 배너 -> 오늘 복습할 DAY로 시험 세팅
+      $('btn-start-due-review')?.addEventListener('click', () => {
+        const dueDays = [...computeReviewMap().values()]
+          .filter(x => x.overdueDays >= 0)
+          .map(x => x.day);
+        if (dueDays.length === 0) { toast('오늘 복습할 DAY가 없습니다.'); return; }
+        examDays = new Set(dueDays);
+        $('exam-star-only').checked = false;
+        switchTab('exam');
+        switchExamSub('setup');
+        toast(`오늘 복습할 ${dueDays.length}개 DAY를 시험 범위에 담았습니다!`);
+      });
+
+      // 망각곡선 현황 카드의 개별 DAY 시험 버튼
+      $('review-status-list')?.addEventListener('click', e => {
+        const btn = e.target.closest('[data-rday]');
+        if (!btn) return;
+        const d = parseInt(btn.dataset.rday, 10);
+        if (!d) return;
+        examDays = new Set([d]);
+        $('exam-star-only').checked = false;
+        switchExamSub('setup');
+        toast(`DAY ${d} 복습 시험을 세팅했습니다.`);
+      });
+
       // 하단 4개 탭
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
@@ -2533,18 +2740,11 @@ affect|영향을 미치다
         saveStars();
         toast(`오답 ${examWrongs.length}개를 별표에 추가했습니다.`);
       });
-      $('btn-res-retry-wrong').addEventListener('click', () => startExam(examWrongs, '오답 재시험'));
+      $('btn-res-retry-wrong').addEventListener('click', () => startExam(examWrongs, '오답 재시험', true));
       $('btn-res-new').addEventListener('click', () => switchExamSub('setup'));
 
-      // 시험 기록 이벤트 위임
+      // 시험 기록 이벤트 위임 (삭제 기능 잠금)
       $('history-list').addEventListener('click', e => {
-        const delBtn = e.target.closest('[data-hdel]');
-        if (delBtn) {
-          e.stopPropagation();
-          pendingDelHistId = delBtn.dataset.hdel;
-          $('modal-confirm').classList.remove('hidden');
-          return;
-        }
         const starBtn = e.target.closest('[data-hstar]');
         if (starBtn) {
           e.stopPropagation();
@@ -2560,7 +2760,7 @@ affect|영향을 미치다
         if (retryBtn) {
           e.stopPropagation();
           const rec = historyList.find(r => r.id === retryBtn.dataset.hretry);
-          if (rec && rec.wrongs && rec.wrongs.length) startExam(rec.wrongs, `${rec.title} 오답 재시험`);
+          if (rec && rec.wrongs && rec.wrongs.length) startExam(rec.wrongs, `${rec.title} 오답 재시험`, true);
           return;
         }
         const tog = e.target.closest('[data-htoggle]');
@@ -2569,19 +2769,6 @@ affect|영향을 미치다
           expandedHistId = expandedHistId === id ? null : id;
           renderHistory();
         }
-      });
-
-      // 기록 삭제 모달
-      $('btn-confirm-no').addEventListener('click', () => { pendingDelHistId = null; $('modal-confirm').classList.add('hidden'); });
-      $('btn-confirm-yes').addEventListener('click', () => {
-        if (pendingDelHistId) {
-          historyList = historyList.filter(r => r.id !== pendingDelHistId);
-          saveHistory();
-          renderHistory();
-          toast('시험 기록을 삭제했습니다.');
-        }
-        pendingDelHistId = null;
-        $('modal-confirm').classList.add('hidden');
       });
 
       // [탭 4] 시험지 출력 이벤트
@@ -2698,4 +2885,3 @@ affect|영향을 미치다
   </script>
 </body>
 </html>
-
